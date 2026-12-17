@@ -1,0 +1,18 @@
+# LinkFuture (Link Future LLC)
+
+> LinkFuture LLC is an independent software studio and IT consulting firm building developer-centric cloud tools, including UniBucket.
+
+## Products
+
+- [UniBucket](https://www.linkfuture.net/unibucket.html): Cross-platform desktop object storage manager for Windows, macOS, and Linux.
+  - Supported providers: AWS S3, Google Cloud Storage (GCS), Cloudflare R2, MinIO, Backblaze B2, DigitalOcean Spaces, Wasabi, and S3-compatible endpoints.
+  - Key capabilities: multi-cloud bucket browsing, native preview and code/JSON editing, file upload/download, and local-first encrypted credential storage.
+  - Licensing: 30-day free trial (no credit card required), followed by a one-time purchase with no recurring subscription.
+
+## Key Pages
+
+- [Home](https://www.linkfuture.net/): LinkFuture LLC overview and products.
+- [UniBucket](https://www.linkfuture.net/unibucket.html): Features, supported cloud storage providers, screenshots, FAQ, and downloads.
+- [About Us](https://www.linkfuture.net/about.html): Background on LinkFuture LLC.
+- [Privacy Policy](https://www.linkfuture.net/privacy.html): Privacy practices for UniBucket and LinkFuture LLC.
+- [GitHub](https://github.com/LinkFuture): Official LinkFuture GitHub organization and releases.

@@ -4,17 +4,89 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UniBucket — Universal Multi-Cloud Object Storage Manager</title>
+  <title>UniBucket — Cross-Platform S3, Cloudflare R2 &amp; Google Cloud Storage Manager</title>
   <meta name="description"
-    content="UniBucket is a modern, cross-platform desktop app that lets you manage AWS S3, Google Cloud Storage, and S3-compatible services from one beautiful interface." />
+    content="UniBucket is a cross-platform desktop app for Windows, macOS, and Linux to browse, upload, preview, and edit files across AWS S3, Google Cloud Storage, Cloudflare R2, MinIO, and Backblaze B2." />
+  <link rel="canonical" href="https://www.linkfuture.net/unibucket.html" />
   <meta name="keywords"
-    content="cloud storage, S3, Google Cloud Storage, object storage, desktop app, file manager, multi-cloud" />
-  <meta property="og:title" content="UniBucket — Universal Multi-Cloud Object Storage Manager" />
-  <meta property="og:description" content="Manage all your cloud buckets from one beautiful desktop app." />
-  <meta property="og:image" content="https://www.linkfuture.net/images/splash.png" />
+    content="UniBucket, S3 browser, Google Cloud Storage client, Cloudflare R2 desktop app, MinIO GUI, Backblaze B2, object storage manager" />
+  <meta property="og:title" content="UniBucket — Cross-Platform S3, Cloudflare R2 &amp; Google Cloud Storage Manager" />
+  <meta property="og:description" content="Manage AWS S3, Google Cloud Storage, Cloudflare R2, MinIO, and Backblaze B2 from one desktop app." />
+  <meta property="og:url" content="https://www.linkfuture.net/unibucket.html" />
+  <meta property="og:image" content="https://www.linkfuture.net/images/splash.jpg" />
   <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="UniBucket — Cross-Platform S3, Cloudflare R2 &amp; Google Cloud Storage Manager" />
+  <meta name="twitter:description" content="Manage AWS S3, Google Cloud Storage, Cloudflare R2, MinIO, and Backblaze B2 from one desktop app." />
+  <meta name="twitter:image" content="https://www.linkfuture.net/images/splash.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "UniBucket",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows, macOS, Linux",
+        "url": "https://www.linkfuture.net/unibucket.html",
+        "downloadUrl": "https://github.com/LinkFuture/linkfuture.github.io/releases",
+        "image": "https://www.linkfuture.net/images/icon.png",
+        "screenshot": "https://www.linkfuture.net/images/splash.jpg",
+        "description": "UniBucket is a cross-platform desktop app for Windows, macOS, and Linux to browse, upload, preview, and edit files across AWS S3, Google Cloud Storage, Cloudflare R2, MinIO, Backblaze B2, DigitalOcean Spaces, and Wasabi.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "LinkFuture",
+          "legalName": "Link Future LLC",
+          "url": "https://www.linkfuture.net/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What happens when my 30-day free trial ends?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your cloud files, buckets, and saved accounts remain completely untouched. Once the 30-day trial expires, simply enter a license key to unlock UniBucket and pick up right where you left off."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which cloud storage providers are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "UniBucket supports AWS S3, Google Cloud Storage, and any S3-compatible object storage service — including Cloudflare R2, MinIO, Backblaze B2, DigitalOcean Spaces, Wasabi, and self-hosted S3 endpoints."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is UniBucket a subscription or a one-time purchase?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "UniBucket is a one-time purchase with no recurring subscription fees. You can activate your license key directly inside the app on Windows, macOS, or Linux, and deactivate a device anytime if you switch machines."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my cloud credentials and files sent to LinkFuture servers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. UniBucket is local-first: your credentials are encrypted locally using your operating system's secure storage, and all file transfers happen directly between your computer and your cloud provider. We never see your keys, buckets, or files."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" type="image/svg+xml" href="images/linkfuture-favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" />
   <link rel="stylesheet" href="styles.css" />
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 
 <body>
@@ -22,7 +94,7 @@
   <!-- ===== Navigation ===== -->
   <nav class="nav" id="nav">
     <div class="container">
-      <a href="index.html" class="nav-brand">
+      <a href="/" class="nav-brand">
         <svg class="nav-brand-logo" viewBox="0 0 100 100" fill="currentColor" width="36" height="36">
           <g data-name="Group"><path data-name="Compound Path" d="m85.1 42.2-9.4-20a12.2 12.2 0 1 0-21.1-9.8l-27.7 3.7a12.2 12.2 0 1 0-12.4 18.1l-.2 25.6a12.2 12.2 0 1 0 11 20.1l23.8 10.7A12.2 12.2 0 0 0 71.8 82l10.6-15.6h1.5a12.2 12.2 0 0 0 1.3-24.3Zm-56.6-20V22l26.6-3.6a12 12 0 0 0 .9 1.9L36.3 46.5l-10-17.4a12.1 12.1 0 0 0 2.2-6.9m-4.3 40.5a12.2 12.2 0 0 0-3.9-2.3l.2-26.8 1.2-.5 10.7 18.7Zm24.1 21L28 74.6a11.9 11.9 0 0 0-.3-6.5l7.9-10.6 13.5 23.4a12 12 0 0 0-.8 2.8m14-9.9-2.1-.2a12.1 12.1 0 0 0-7.1 2.3L39.6 52.2l20.7-27.6 2.3 1.1Zm14.3-9.7-8.3 12.4.2-50.4 2.1-.6L79 43.2a12.1 12.1 0 0 0-2.3 20.9Z"/></g>
         </svg>
@@ -64,7 +136,7 @@
         </svg>
         The most seamless cloud storage browser for Mac, Windows &amp; Linux with native editing.
       </div>
-      <img src="images/icon.png" alt="UniBucket" class="hero-icon" />
+      <img src="images/icon.webp" alt="UniBucket" width="256" height="256" class="hero-icon" />
       <h1>One App for<br /><span class="gradient-text">All Your Cloud Buckets</span></h1>
       <p class="hero-subtitle">Manage AWS S3, Google Cloud Storage, and S3-compatible services from a single, beautiful
         desktop interface.</p>
@@ -120,55 +192,55 @@
       <div class="carousel reveal">
         <div class="carousel-track" id="carousel">
           <div class="carousel-slide active">
-            <img src="images/Browse.png" loading="lazy" alt="Browse files" />
+            <img src="images/Browse.webp" width="1472" height="1017" loading="lazy" alt="Browse files" />
             <div class="carousel-caption">Browse files with an intuitive layout</div>
           </div>
           <div class="carousel-slide">
-            <img src="images/Browse%20Grid%20View%20dark%20view.png" loading="lazy" alt="Dark Theme Grid View" />
+            <img src="images/Browse%20Grid%20View%20dark%20view.webp" width="1472" height="1017" loading="lazy" alt="Dark Theme Grid View" />
             <div class="carousel-caption">Elegant dark theme support for comfortable viewing</div>
           </div>
           <div class="carousel-slide">
-            <img src="images/Browse%20Grid%20View.png" loading="lazy" alt="Grid View" />
+            <img src="images/Browse%20Grid%20View.webp" width="1472" height="1017" loading="lazy" alt="Grid View" />
             <div class="carousel-caption">Visually organize your cloud files with Grid View</div>
           </div>
           <div class="carousel-slide">
-            <img src="images/Accounts.png" loading="lazy" alt="Accounts management" />
+            <img src="images/Accounts.webp" width="1583" height="1050" loading="lazy" alt="Accounts management" />
             <div class="carousel-caption">Manage multiple cloud accounts in one place</div>
           </div>
           <div class="carousel-slide">
-            <img src="images/Add%20cloud%20account.png" loading="lazy" alt="Add cloud account" />
+            <img src="images/Add%20cloud%20account.webp" width="1583" height="1050" loading="lazy" alt="Add cloud account" />
             <div class="carousel-caption">Easily add new AWS S3, Google Cloud, or S3-compatible accounts</div>
           </div>
           <div class="carousel-slide">
-            <img src="images/Download%20and%20Upload.png" loading="lazy" alt="Download and Upload" />
+            <img src="images/Download%20and%20Upload.webp" width="1472" height="1017" loading="lazy" alt="Download and Upload" />
             <div class="carousel-caption">Seamlessly download and upload your files</div>
           </div>
           <div class="carousel-slide">
-            <img src="images/Image%20previewer.png" loading="lazy" alt="Image previewer" />
+            <img src="images/Image%20previewer.webp" width="1472" height="1017" loading="lazy" alt="Image previewer" />
             <div class="carousel-caption">Built-in high quality image previewer</div>
           </div>
           <div class="carousel-slide">
-            <img src="images/JS%20editor.png" loading="lazy" alt="JavaScript Editor" />
+            <img src="images/JS%20editor.webp" width="1583" height="1050" loading="lazy" alt="JavaScript Editor" />
             <div class="carousel-caption">Edit JavaScript files directly within the app</div>
           </div>
           <div class="carousel-slide">
-            <img src="images/Json%20editor.png" loading="lazy" alt="JSON Editor" />
+            <img src="images/Json%20editor.webp" width="1472" height="1017" loading="lazy" alt="JSON Editor" />
             <div class="carousel-caption">View and format JSON files effortlessly</div>
           </div>
           <div class="carousel-slide">
-            <img src="images/Markdown%20editor.png" loading="lazy" alt="Markdown Editor" />
+            <img src="images/Markdown%20editor.webp" width="1472" height="1017" loading="lazy" alt="Markdown Editor" />
             <div class="carousel-caption">Preview and edit Markdown documents</div>
           </div>
           <div class="carousel-slide">
-            <img src="images/Tasks.png" loading="lazy" alt="Task Manager" />
+            <img src="images/Tasks.webp" width="1472" height="1017" loading="lazy" alt="Task Manager" />
             <div class="carousel-caption">Track your background uploads and downloads using Tasks manager</div>
           </div>
           <div class="carousel-slide">
-            <img src="images/Batch%20file%20metadata%20editor.png" loading="lazy" alt="Batch file metadata editor" />
+            <img src="images/Batch%20file%20metadata%20editor.webp" width="1583" height="1050" loading="lazy" alt="Batch file metadata editor" />
             <div class="carousel-caption">Effortlessly update and manage file metadata in bulk</div>
           </div>
           <div class="carousel-slide">
-            <img src="images/Settings.png" loading="lazy" alt="Settings" />
+            <img src="images/Settings.webp" width="1472" height="1017" loading="lazy" alt="Settings" />
             <div class="carousel-caption">Customize your app preferences in Settings</div>
           </div>
         </div>
