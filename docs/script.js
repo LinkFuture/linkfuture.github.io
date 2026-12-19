@@ -108,9 +108,11 @@ function initDownloadButtons() {
   const macArmBtn = document.getElementById('download-mac-arm64');
   const macX64Btn = document.getElementById('download-mac-x64');
   const linuxBtn = document.getElementById('download-linux');
+  const linuxDebBtn = document.getElementById('download-linux-deb');
+  const linuxRpmBtn = document.getElementById('download-linux-rpm');
 
   // If download buttons are not present on this page, exit early
-  if (!winBtn && !macArmBtn && !macX64Btn && !linuxBtn) return;
+  if (!winBtn && !macArmBtn && !macX64Btn && !linuxBtn && !linuxDebBtn && !linuxRpmBtn) return;
 
   const RELEASES_API = 'https://api.github.com/repos/LinkFuture/linkfuture.github.io/releases/latest';
 
@@ -139,15 +141,17 @@ function initDownloadButtons() {
       const macArmUrl = findAssetUrl(a => a.name.includes('mac-arm64') && a.name.endsWith('.dmg'));
       const macX64Url = findAssetUrl(a => a.name.includes('mac-x64') && a.name.endsWith('.dmg'));
 
-      // Linux: prefer AppImage, fallback to deb
-      const linuxUrl =
-        findAssetUrl(a => a.name.endsWith('.AppImage')) ||
-        findAssetUrl(a => a.name.endsWith('.deb'));
+      // Linux: bind AppImage, .deb, and .rpm explicitly
+      const linuxAppImageUrl = findAssetUrl(a => a.name.endsWith('.AppImage'));
+      const linuxDebUrl = findAssetUrl(a => a.name.endsWith('.deb'));
+      const linuxRpmUrl = findAssetUrl(a => a.name.endsWith('.rpm'));
 
       if (winBtn && winUrl) winBtn.href = winUrl;
       if (macArmBtn && macArmUrl) macArmBtn.href = macArmUrl;
       if (macX64Btn && macX64Url) macX64Btn.href = macX64Url;
-      if (linuxBtn && linuxUrl) linuxBtn.href = linuxUrl;
+      if (linuxBtn && linuxAppImageUrl) linuxBtn.href = linuxAppImageUrl;
+      if (linuxDebBtn && linuxDebUrl) linuxDebBtn.href = linuxDebUrl;
+      if (linuxRpmBtn && linuxRpmUrl) linuxRpmBtn.href = linuxRpmUrl;
     })
     .catch(err => {
       // Gracefully fall back to the release page link already in href
