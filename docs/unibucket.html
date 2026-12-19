@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
   <title>UniBucket — Cross-Platform S3, Cloudflare R2 &amp; Google Cloud Storage Manager</title>
   <meta name="description"
     content="UniBucket is a cross-platform desktop app for Windows, macOS, and Linux to browse, upload, preview, and edit files across AWS S3, Google Cloud Storage, Cloudflare R2, MinIO, and Backblaze B2." />
@@ -131,18 +132,20 @@
   <section class="hero" id="hero">
     <div class="hero-content">
       <div class="hero-badge">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
           <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
         </svg>
-        The most seamless cloud storage browser for Mac, Windows &amp; Linux with native editing.
+        30-day free trial &middot; One-time license &middot; No subscription
       </div>
-      <img src="images/icon.webp" alt="UniBucket" width="256" height="256" class="hero-icon" />
-      <h1>One App for<br /><span class="gradient-text">All Your Cloud Buckets</span></h1>
-      <p class="hero-subtitle">Manage AWS S3, Google Cloud Storage, and S3-compatible services from a single, beautiful
-        desktop interface.</p>
+      <img src="images/icon.webp" alt="UniBucket" width="256" height="256" fetchpriority="high" class="hero-icon" />
+      <h1>
+        <span class="hero-brand" translate="no">UniBucket</span><span class="sr-only"> — </span>
+        <span class="hero-tagline">S3, Google Cloud Storage &amp; R2 Manager<br /><span class="gradient-text">for Windows, macOS &amp; Linux</span></span>
+      </h1>
+      <p class="hero-subtitle">Browse buckets, preview media, edit code &amp; JSON natively, and transfer files fast — supporting Cloudflare R2, MinIO, Backblaze B2, and any S3-compatible endpoint.</p>
       <div class="hero-actions">
         <a href="#download" class="btn btn-primary">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
             <polyline points="7 10 12 15 17 10" />
@@ -156,21 +159,21 @@
       </div>
       <div class="hero-platforms">
         <span class="platform-badge">
-          <svg viewBox="0 0 24 24" fill="currentColor">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
             <path
               d="M3 5.557l7.357-1.002.003 7.1-7.354.042L3 5.557zm7.354 6.853l.006 7.108-7.354-1.012v-6.138l7.348.042zm.888-7.903L21.56 3v8.562l-10.318.08V4.507zM21.565 12.6l-.005 8.395-10.32-1.46-.015-6.98 10.34.045z" />
           </svg>
           Windows
         </span>
         <span class="platform-badge">
-          <svg viewBox="0 0 24 24" fill="currentColor">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
             <path
               d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
           </svg>
           macOS
         </span>
         <span class="platform-badge">
-          <svg viewBox="0 0 24 24" fill="currentColor">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
             <path
               d="M12.504 0c-.155 0-.311.004-.465.012C8.11.28 5.14 2.7 4.14 5.96c-.36 1.18-.54 2.42-.54 3.68 0 .88.08 1.74.26 2.56l.22.84c.38 1.22.98 2.36 1.74 3.36.34.46.72.88 1.14 1.28.46.42.94.78 1.46 1.1l1.62.94c.08.04.22.14.36.24.14.1.26.2.36.28.2.16.34.28.42.34.08.08.12.12.14.16a.15.15 0 0 1 .04.08v4.04c0 .16.06.3.14.42.1.12.24.18.4.18.08 0 .18-.02.24-.06l4.44-2.56.52-.3c.12-.08.22-.14.32-.2.26-.16.44-.3.56-.42.08-.08.14-.16.18-.24.04-.1.06-.2.06-.3v-3.76c0-.04 0-.1.02-.14 0-.06.02-.1.04-.14a.82.82 0 0 1 .08-.14c.12-.16.34-.38.66-.6l1.72-1c.48-.3.94-.62 1.34-1 .42-.4.8-.84 1.14-1.3.76-1 1.36-2.14 1.74-3.36l.22-.84c.18-.82.26-1.68.26-2.56 0-1.26-.18-2.5-.54-3.68C18.86 2.7 15.89.28 11.96.012a8.6 8.6 0 0 0-.456-.012z" />
           </svg>

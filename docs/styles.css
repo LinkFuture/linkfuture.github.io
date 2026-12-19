@@ -2,6 +2,7 @@
 
 /* ---------- Design Tokens ---------- */
 :root {
+  color-scheme: dark;
   --navy-950: #020617;
   --navy-900: #0f172a;
   --navy-800: #1e293b;
@@ -296,10 +297,10 @@ img {
 }
 
 .hero-icon {
-  width: 100px;
-  height: 100px;
+  width: 88px;
+  height: 88px;
   border-radius: var(--radius-lg);
-  margin: 0 auto 32px;
+  margin: 0 auto 24px;
   animation: float 4s ease-in-out infinite, fadeInUp 0.8s ease-out 0.1s both;
   box-shadow: 0 8px 40px rgba(6, 182, 212, 0.15);
 }
@@ -316,14 +317,41 @@ img {
   }
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .hero h1 {
-  font-size: clamp(2.5rem, 6vw, 4.25rem);
+  font-size: clamp(2.5rem, 5.5vw, 3.75rem);
   font-weight: 800;
   color: var(--navy-50);
   line-height: 1.1;
   letter-spacing: -0.03em;
-  margin-bottom: 20px;
+  text-wrap: balance;
+  margin-bottom: 18px;
   animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.hero h1 .hero-brand {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.hero h1 .hero-tagline {
+  display: block;
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--navy-200);
 }
 
 .hero h1 .gradient-text {
@@ -334,12 +362,23 @@ img {
 }
 
 .hero-subtitle {
-  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-size: clamp(0.98rem, 1.6vw, 1.12rem);
   color: var(--navy-400);
-  max-width: 560px;
-  margin: 0 auto 40px;
+  max-width: 600px;
+  margin: 0 auto 32px;
   font-weight: 400;
+  text-wrap: pretty;
   animation: fadeInUp 0.8s ease-out 0.35s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-badge,
+  .hero-icon,
+  .hero h1,
+  .hero-subtitle,
+  .hero-actions {
+    animation: none;
+  }
 }
 
 .hero-actions {
