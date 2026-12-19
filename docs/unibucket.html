@@ -84,7 +84,7 @@
             "name": "Which cloud storage providers are supported?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "UniBucket supports AWS S3, Google Cloud Storage, and any S3-compatible object storage service — including Cloudflare R2, MinIO, Backblaze B2, DigitalOcean Spaces, Wasabi, and self-hosted S3 endpoints."
+              "text": "UniBucket supports AWS S3, Google Cloud Storage, and any S3-compatible object storage service — including Cloudflare R2, Backblaze B2, Wasabi, MinIO, DigitalOcean Spaces, Hetzner, Linode (Akamai), Vultr, IBM Cloud COS, Oracle Cloud (OCI), Scaleway, IDrive e2, and self-hosted S3 endpoints."
             }
           },
           {
@@ -435,38 +435,30 @@
   <!-- ===== Providers ===== -->
   <section class="providers">
     <div class="container">
-      <p class="providers-subtitle reveal">Works with your favorite cloud providers</p>
+      <p class="providers-subtitle reveal">Works with 14+ cloud storage providers</p>
       <div class="providers-logos reveal">
         <div class="provider-logo">
-          <svg viewBox="0 0 24 24" fill="currentColor">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
             <path
               d="M7.63 11.92L4.38 6.94l3.75-.35.5 5.33zm8.74 0l-.5-5.33 3.75.35-3.25 4.98zM12 3.73l-2.88.27L12 10.45 14.88 4l-2.88-.27zm-8.88 9.2l5.97 5.57-.47-5.04-5.5-.53zm17.76 0l-5.5.53-.47 5.04 5.97-5.57zM12 13.27L9.72 18h4.56L12 13.27z" />
           </svg>
           AWS S3
         </div>
         <div class="provider-logo">
-          <svg viewBox="0 0 24 24" fill="currentColor">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
             <path
               d="M12 3L4 7.64v8.72L12 21l8-4.64V7.64L12 3zm0 1.42l6.27 3.64L12 11.7 5.73 8.06 12 4.42zM5.45 9.28L11.27 13v6.3L5.45 15.6V9.28zm13.1 0v6.32l-5.82 3.7V13l5.82-3.72z" />
           </svg>
           Google Cloud Storage
         </div>
         <div class="provider-logo">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
           </svg>
           Cloudflare R2
         </div>
         <div class="provider-logo">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <ellipse cx="12" cy="5" rx="9" ry="3" />
-            <path d="M3 5v14a9 3 0 0 0 18 0V5" />
-            <path d="M3 12a9 3 0 0 0 18 0" />
-          </svg>
-          MinIO
-        </div>
-        <div class="provider-logo">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
             <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
             <line x1="6" x2="6.01" y1="6" y2="6" />
@@ -475,13 +467,77 @@
           Backblaze B2
         </div>
         <div class="provider-logo">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+          </svg>
+          Wasabi
+        </div>
+        <div class="provider-logo">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="5" rx="9" ry="3" />
+            <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+            <path d="M3 12a9 3 0 0 0 18 0" />
+          </svg>
+          MinIO
+        </div>
+        <div class="provider-logo">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
           </svg>
           DigitalOcean Spaces
         </div>
         <div class="provider-logo">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          Hetzner
+        </div>
+        <div class="provider-logo">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+            <polyline points="2 17 12 22 22 17" />
+            <polyline points="2 12 12 17 22 12" />
+          </svg>
+          Linode (Akamai)
+        </div>
+        <div class="provider-logo">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+          </svg>
+          Vultr
+        </div>
+        <div class="provider-logo">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+          </svg>
+          IBM Cloud COS
+        </div>
+        <div class="provider-logo">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="4" />
+          </svg>
+          Oracle Cloud (OCI)
+        </div>
+        <div class="provider-logo">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l9 5v10l-9 5-9-5V7z" />
+          </svg>
+          Scaleway
+        </div>
+        <div class="provider-logo">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          IDrive e2
+        </div>
+        <div class="provider-logo">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10" />
             <path d="M2 12h20" />
             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
@@ -569,7 +625,8 @@
         <details class="faq-item">
           <summary>Which cloud storage providers are supported?</summary>
           <p>UniBucket supports AWS S3, Google Cloud Storage, and any S3-compatible object storage service — including
-            Cloudflare R2, MinIO, Backblaze B2, DigitalOcean Spaces, Wasabi, and self-hosted S3 endpoints.</p>
+            Cloudflare R2, Backblaze B2, Wasabi, MinIO, DigitalOcean Spaces, Hetzner, Linode (Akamai), Vultr,
+            IBM Cloud COS, Oracle Cloud (OCI), Scaleway, IDrive e2, and self-hosted S3 endpoints.</p>
         </details>
         <details class="faq-item">
           <summary>Is UniBucket a subscription or a one-time purchase?</summary>

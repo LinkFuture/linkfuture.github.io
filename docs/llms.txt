@@ -5,7 +5,7 @@
 ## Products
 
 - [UniBucket](https://www.linkfuture.net/unibucket.html): Cross-platform desktop object storage manager for Windows, macOS, and Linux.
-  - Supported providers: AWS S3, Google Cloud Storage (GCS), Cloudflare R2, MinIO, Backblaze B2, DigitalOcean Spaces, Wasabi, and S3-compatible endpoints.
+  - Supported providers: AWS S3, Google Cloud Storage (GCS), Cloudflare R2, Backblaze B2, Wasabi, MinIO, DigitalOcean Spaces, Hetzner, Linode (Akamai), Vultr, IBM Cloud COS, Oracle Cloud (OCI), Scaleway, IDrive e2, and any S3-compatible endpoint.
   - Key capabilities: multi-cloud bucket browsing, native preview and code/JSON editing, file upload/download, and local-first encrypted credential storage.
   - Licensing: 30-day free trial (no credit card required), followed by a one-time purchase with no recurring subscription.
 
