@@ -376,7 +376,7 @@ function initPostHog() {
 
   window.posthog.init('phc_sPGqYbiANoGJAaKGx8rhyEiKJmAgG6aAVDBUYiyTrqbF', {
     api_host: 'https://us.i.posthog.com',
-    persistence: 'memory',
+    persistence: 'localStorage',
     person_profiles: 'identified_only',
     capture_pageview: true,
     capture_pageleave: true,
