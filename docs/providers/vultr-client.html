@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <title>Vultr Object Storage Desktop Client &amp; Setup Guide — UniBucket</title>
+  <meta name="description"
+    content="Connect Vultr Object Storage to UniBucket on Windows, macOS, and Linux. Step-by-step guide to finding your S3 hostname, access key, and secret key across 11 Vultr regions." />
+  <link rel="canonical" href="https://www.linkfuture.net/providers/vultr-client.html" />
+  <meta property="og:title" content="Vultr Object Storage Desktop Client &amp; Setup Guide — UniBucket" />
+  <meta property="og:description" content="Find your Vultr Object Storage S3 credentials and connect across 11 regions with UniBucket." />
+  <meta property="og:url" content="https://www.linkfuture.net/providers/vultr-client.html" />
+  <meta property="og:image" content="https://www.linkfuture.net/images/splash.jpg" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Vultr Object Storage Desktop Client &amp; Setup Guide — UniBucket" />
+  <meta name="twitter:description" content="Find your Vultr Object Storage S3 credentials and connect across 11 regions with UniBucket." />
+  <meta name="twitter:image" content="https://www.linkfuture.net/images/splash.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.linkfuture.net/" },
+          { "@type": "ListItem", "position": 2, "name": "UniBucket", "item": "https://www.linkfuture.net/unibucket.html" },
+          { "@type": "ListItem", "position": 3, "name": "Providers", "item": "https://www.linkfuture.net/providers.html" },
+          { "@type": "ListItem", "position": 4, "name": "Vultr Object Storage", "item": "https://www.linkfuture.net/providers/vultr-client.html" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to connect Vultr Object Storage to UniBucket",
+        "step": [
+          { "@type": "HowToStep", "name": "Open your Vultr Object Storage subscription", "text": "In the Vultr Customer Portal, go to Products -> Object Storage and click your subscription name." },
+          { "@type": "HowToStep", "name": "Copy your S3 credentials and hostname", "text": "On the Overview tab, copy the Hostname (for example ewr1.vultrobjects.com), Access Key, and Secret Key." },
+          { "@type": "HowToStep", "name": "Add the account in UniBucket", "text": "Choose Add Account -> S3 Compatible, select Vultr Object Storage, pick the matching region, paste your Access Key and Secret Key, and save." }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Where do I find my Vultr Object Storage Access Key and Secret Key?",
+            "acceptedAnswer": { "@type": "Answer", "text": "They are listed on the Overview tab of each Object Storage subscription inside the Vultr Customer Portal under Products -> Object Storage." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Vultr use separate credentials per Object Storage region?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Each Object Storage subscription in Vultr has its own regional hostname (for example ewr1.vultrobjects.com or sgp1.vultrobjects.com) and its own S3 access key pair." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/svg+xml" href="../images/linkfuture-favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" />
+  <link rel="stylesheet" href="../styles.css" />
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+
+<body>
+  <nav class="nav" id="nav">
+    <div class="container">
+      <a href="/" class="nav-brand">
+        <svg class="nav-brand-logo" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor" width="36" height="36">
+          <g data-name="Group"><path data-name="Compound Path" d="m85.1 42.2-9.4-20a12.2 12.2 0 1 0-21.1-9.8l-27.7 3.7a12.2 12.2 0 1 0-12.4 18.1l-.2 25.6a12.2 12.2 0 1 0 11 20.1l23.8 10.7A12.2 12.2 0 0 0 71.8 82l10.6-15.6h1.5a12.2 12.2 0 0 0 1.3-24.3Zm-56.6-20V22l26.6-3.6a12 12 0 0 0 .9 1.9L36.3 46.5l-10-17.4a12.1 12.1 0 0 0 2.2-6.9m-4.3 40.5a12.2 12.2 0 0 0-3.9-2.3l.2-26.8 1.2-.5 10.7 18.7Zm24.1 21L28 74.6a11.9 11.9 0 0 0-.3-6.5l7.9-10.6 13.5 23.4a12 12 0 0 0-.8 2.8m14-9.9-2.1-.2a12.1 12.1 0 0 0-7.1 2.3L39.6 52.2l20.7-27.6 2.3 1.1Zm14.3-9.7-8.3 12.4.2-50.4 2.1-.6L79 43.2a12.1 12.1 0 0 0-2.3 20.9Z"/></g>
+        </svg>
+        LINKFUTURE
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../unibucket.html#screenshots">Screenshots</a></li>
+        <li><a href="../unibucket.html#features">Features</a></li>
+        <li><a href="../providers.html" aria-current="page">Providers</a></li>
+        <li><a href="../unibucket.html#pricing">Pricing</a></li>
+        <li><a href="../unibucket.html#faq">FAQ</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../unibucket.html#download" class="nav-cta">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Download
+          </a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <main class="guide-page">
+    <div class="guide-container narrow">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="../unibucket.html">UniBucket</a>
+        <span aria-hidden="true">/</span>
+        <a href="../providers.html">Providers</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Vultr Object Storage</span>
+      </nav>
+
+      <header class="guide-header">
+        <h1>Connect <span class="gradient-text" translate="no">Vultr Object Storage</span> to UniBucket</h1>
+        <p class="guide-lead">UniBucket is a native desktop GUI client for Vultr Object Storage on Windows, macOS, and Linux. Select from 11 built-in Vultr regions, paste your subscription S3 keys, and browse, preview, and transfer files effortlessly.</p>
+      </header>
+
+      <h2 class="guide-section-title">Connection Parameters</h2>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Vultr Customer Portal Field</th>
+              <th>UniBucket Field</th>
+              <th>Example / Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Provider Preset</td>
+              <td>Provider Preset</td>
+              <td><code>Vultr Object Storage</code></td>
+            </tr>
+            <tr>
+              <td>Cluster Region</td>
+              <td>Region</td>
+              <td><code>ewr1</code> (11 regions built in)</td>
+            </tr>
+            <tr>
+              <td>Hostname</td>
+              <td>Endpoint URL (auto-filled)</td>
+              <td><code>https://ewr1.vultrobjects.com</code></td>
+            </tr>
+            <tr>
+              <td>Access Key</td>
+              <td>Access Key ID</td>
+              <td>From subscription <em>Overview</em> tab</td>
+            </tr>
+            <tr>
+              <td>Secret Key</td>
+              <td>Secret Access Key</td>
+              <td>From subscription <em>Overview</em> tab</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="guide-section-title">How to Get Your Vultr Object Storage Credentials</h2>
+      <ol class="guide-steps">
+        <li>Sign in to the <strong>Vultr Customer Portal</strong> and open <strong>Products &rarr; Object Storage</strong>.</li>
+        <li>Click on the Object Storage subscription you want to connect (if you do not have one yet, click <strong>Add Object Storage</strong> and select a location).</li>
+        <li>On the <strong>Overview</strong> tab, find the <strong>S3 Credentials</strong> section.</li>
+        <li>Copy the <strong>Hostname</strong> (for example <code>ewr1.vultrobjects.com</code>, <code>sjc1.vultrobjects.com</code>, <code>ams1.vultrobjects.com</code>, or <code>sgp1.vultrobjects.com</code>), <strong>Access Key</strong>, and <strong>Secret Key</strong>.</li>
+        <li>Open UniBucket, click <strong>Add Account &rarr; S3 Compatible</strong>, pick the <strong>Vultr Object Storage</strong> preset, select your region, paste your keys, and save.</li>
+      </ol>
+
+      <div class="guide-callout warn">
+        <h3>Common Pitfalls</h3>
+        <ul>
+          <li><strong>Include <code>https://</code> in the endpoint:</strong> The Vultr portal displays a bare hostname like <code>ewr1.vultrobjects.com</code>. UniBucket&rsquo;s preset automatically adds <code>https://</code> for you.</li>
+          <li><strong>Separate subscriptions per region:</strong> Vultr issues different keys for each Object Storage subscription. If you have buckets in both <code>ewr1</code> and <code>fra1</code>, add them as separate accounts in UniBucket.</li>
+          <li><strong>Do not use your Vultr API Key:</strong> The account-level API key is only for Vultr&rsquo;s management API, not S3 object operations.</li>
+        </ul>
+      </div>
+
+      <h2 class="guide-section-title">Frequently Asked Questions</h2>
+      <div class="guide-faq">
+        <details class="faq-item">
+          <summary>Where do I find my Vultr Object Storage Access Key and Secret Key?</summary>
+          <p>They are listed on the Overview tab of each Object Storage subscription inside the Vultr Customer Portal under <em>Products &rarr; Object Storage</em>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does Vultr use separate credentials per Object Storage region?</summary>
+          <p>Yes. Each Object Storage subscription in Vultr has its own regional hostname (for example <code>ewr1.vultrobjects.com</code> or <code>sgp1.vultrobjects.com</code>) and its own S3 access key pair.</p>
+        </details>
+      </div>
+
+      <nav class="guide-related" aria-label="Related setup guides">
+        <span>Related guides:</span>
+        <a href="digitalocean-spaces-client.html" translate="no">DigitalOcean Spaces</a>
+        <a href="linode-client.html" translate="no">Linode (Akamai)</a>
+        <a href="wasabi-client.html" translate="no">Wasabi</a>
+        <a href="backblaze-b2-client.html" translate="no">Backblaze B2</a>
+      </nav>
+
+      <section class="guide-cta">
+        <div class="guide-cta-copy">
+          <h2>Try UniBucket with Vultr Object Storage</h2>
+        <p>30-day free trial &middot; One-time license &middot; Windows, macOS &amp; Linux. Your keys stay encrypted locally.</p>
+        </div>
+        <div class="guide-cta-actions">
+          <a href="../unibucket.html#download" class="btn btn-primary">Download UniBucket</a>
+          <a href="../providers.html" class="btn btn-secondary">All Providers</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">
+        <svg class="footer-brand-logo" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor" width="24" height="24">
+          <g data-name="Group"><path data-name="Compound Path" d="m85.1 42.2-9.4-20a12.2 12.2 0 1 0-21.1-9.8l-27.7 3.7a12.2 12.2 0 1 0-12.4 18.1l-.2 25.6a12.2 12.2 0 1 0 11 20.1l23.8 10.7A12.2 12.2 0 0 0 71.8 82l10.6-15.6h1.5a12.2 12.2 0 0 0 1.3-24.3Zm-56.6-20V22l26.6-3.6a12 12 0 0 0 .9 1.9L36.3 46.5l-10-17.4a12.1 12.1 0 0 0 2.2-6.9m-4.3 40.5a12.2 12.2 0 0 0-3.9-2.3l.2-26.8 1.2-.5 10.7 18.7Zm24.1 21L28 74.6a11.9 11.9 0 0 0-.3-6.5l7.9-10.6 13.5 23.4a12 12 0 0 0-.8 2.8m14-9.9-2.1-.2a12.1 12.1 0 0 0-7.1 2.3L39.6 52.2l20.7-27.6 2.3 1.1Zm14.3-9.7-8.3 12.4.2-50.4 2.1-.6L79 43.2a12.1 12.1 0 0 0-2.3 20.9Z"/></g>
+        </svg>
+        LINKFUTURE
+      </div>
+      <ul class="footer-links">
+        <li><a href="../unibucket.html">UniBucket</a></li>
+        <li><a href="../providers.html">Providers</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../privacy.html">Privacy Policy</a></li>
+        <li><a href="https://github.com/LinkFuture/linkfuture.github.io/releases" target="_blank" rel="noopener">Releases</a></li>
+        <li><a href="https://github.com/LinkFuture/linkfuture.github.io/issues" target="_blank" rel="noopener">Issues</a></li>
+      </ul>
+      <p class="footer-copy">&copy; <span class="copyright-year">2026</span> LinkFuture LLC</p>
+    </div>
+  </footer>
+
+  <script src="../script.js?v=3"></script>
+</body>
+
+</html>

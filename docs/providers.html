@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <title>Supported Cloud Storage Providers &amp; Setup Guides — UniBucket</title>
+  <meta name="description"
+    content="Step-by-step setup guides for connecting AWS S3, Google Cloud Storage, Cloudflare R2, Backblaze B2, MinIO, and other S3-compatible storage providers to UniBucket." />
+  <link rel="canonical" href="https://www.linkfuture.net/providers.html" />
+  <meta property="og:title" content="Supported Cloud Storage Providers &amp; Setup Guides — UniBucket" />
+  <meta property="og:description" content="Connect 14+ cloud storage providers to UniBucket on Windows, macOS, and Linux." />
+  <meta property="og:url" content="https://www.linkfuture.net/providers.html" />
+  <meta property="og:image" content="https://www.linkfuture.net/images/splash.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Supported Cloud Storage Providers &amp; Setup Guides — UniBucket" />
+  <meta name="twitter:description" content="Connect 14+ cloud storage providers to UniBucket on Windows, macOS, and Linux." />
+  <meta name="twitter:image" content="https://www.linkfuture.net/images/splash.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.linkfuture.net/" },
+          { "@type": "ListItem", "position": 2, "name": "UniBucket", "item": "https://www.linkfuture.net/unibucket.html" },
+          { "@type": "ListItem", "position": 3, "name": "Providers", "item": "https://www.linkfuture.net/providers.html" }
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "name": "UniBucket Cloud Storage Provider Setup Guides",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "AWS S3", "url": "https://www.linkfuture.net/providers/aws-s3-client.html" },
+          { "@type": "ListItem", "position": 2, "name": "Google Cloud Storage", "url": "https://www.linkfuture.net/providers/google-cloud-storage-client.html" },
+          { "@type": "ListItem", "position": 3, "name": "Cloudflare R2", "url": "https://www.linkfuture.net/providers/cloudflare-r2-client.html" },
+          { "@type": "ListItem", "position": 4, "name": "Backblaze B2", "url": "https://www.linkfuture.net/providers/backblaze-b2-client.html" },
+          { "@type": "ListItem", "position": 5, "name": "MinIO", "url": "https://www.linkfuture.net/providers/minio-client.html" },
+          { "@type": "ListItem", "position": 6, "name": "Wasabi", "url": "https://www.linkfuture.net/providers/wasabi-client.html" },
+          { "@type": "ListItem", "position": 7, "name": "DigitalOcean Spaces", "url": "https://www.linkfuture.net/providers/digitalocean-spaces-client.html" },
+          { "@type": "ListItem", "position": 8, "name": "Hetzner Object Storage", "url": "https://www.linkfuture.net/providers/hetzner-client.html" },
+          { "@type": "ListItem", "position": 9, "name": "Linode (Akamai)", "url": "https://www.linkfuture.net/providers/linode-client.html" },
+          { "@type": "ListItem", "position": 10, "name": "Vultr Object Storage", "url": "https://www.linkfuture.net/providers/vultr-client.html" },
+          { "@type": "ListItem", "position": 11, "name": "IBM Cloud COS", "url": "https://www.linkfuture.net/providers/ibm-cos-client.html" },
+          { "@type": "ListItem", "position": 12, "name": "Oracle Cloud (OCI)", "url": "https://www.linkfuture.net/providers/oracle-oci-client.html" },
+          { "@type": "ListItem", "position": 13, "name": "Scaleway Object Storage", "url": "https://www.linkfuture.net/providers/scaleway-client.html" },
+          { "@type": "ListItem", "position": 14, "name": "IDrive e2", "url": "https://www.linkfuture.net/providers/idrive-e2-client.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/svg+xml" href="images/linkfuture-favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+
+<body>
+
+  <!-- ===== Navigation ===== -->
+  <nav class="nav" id="nav">
+    <div class="container">
+      <a href="/" class="nav-brand">
+        <svg class="nav-brand-logo" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor" width="36" height="36">
+          <g data-name="Group"><path data-name="Compound Path" d="m85.1 42.2-9.4-20a12.2 12.2 0 1 0-21.1-9.8l-27.7 3.7a12.2 12.2 0 1 0-12.4 18.1l-.2 25.6a12.2 12.2 0 1 0 11 20.1l23.8 10.7A12.2 12.2 0 0 0 71.8 82l10.6-15.6h1.5a12.2 12.2 0 0 0 1.3-24.3Zm-56.6-20V22l26.6-3.6a12 12 0 0 0 .9 1.9L36.3 46.5l-10-17.4a12.1 12.1 0 0 0 2.2-6.9m-4.3 40.5a12.2 12.2 0 0 0-3.9-2.3l.2-26.8 1.2-.5 10.7 18.7Zm24.1 21L28 74.6a11.9 11.9 0 0 0-.3-6.5l7.9-10.6 13.5 23.4a12 12 0 0 0-.8 2.8m14-9.9-2.1-.2a12.1 12.1 0 0 0-7.1 2.3L39.6 52.2l20.7-27.6 2.3 1.1Zm14.3-9.7-8.3 12.4.2-50.4 2.1-.6L79 43.2a12.1 12.1 0 0 0-2.3 20.9Z"/></g>
+        </svg>
+        LINKFUTURE
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="unibucket.html#screenshots">Screenshots</a></li>
+        <li><a href="unibucket.html#features">Features</a></li>
+        <li><a href="providers.html" aria-current="page">Providers</a></li>
+        <li><a href="unibucket.html#pricing">Pricing</a></li>
+        <li><a href="unibucket.html#faq">FAQ</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="unibucket.html#download" class="nav-cta">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Download
+          </a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== Providers Hub ===== -->
+  <main class="guide-page">
+    <div class="guide-container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="unibucket.html">UniBucket</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Providers</span>
+      </nav>
+
+      <header class="guide-header">
+        <h1>Cloud Storage <span class="gradient-text">Setup Guides</span></h1>
+        <p class="guide-lead">UniBucket connects directly from your desktop to AWS S3, Google Cloud Storage, and 12+ S3-compatible object storage providers. Pick your provider below to find the exact credentials, endpoint format, and common setup tips.</p>
+      </header>
+
+      <div class="provider-hub-toolbar">
+        <div class="provider-search-wrap">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input type="search" id="providerSearch" class="provider-search" placeholder="Filter providers (e.g. R2, EU, MinIO)..." aria-label="Filter cloud storage providers" autocomplete="off" />
+        </div>
+        <span class="provider-search-count" id="providerSearchCount" aria-live="polite">14 providers</span>
+      </div>
+
+      <section class="provider-group" data-provider-group>
+        <h2 class="guide-section-title">Native Support</h2>
+        <div class="provider-hub-grid">
+          <a class="provider-hub-card" href="providers/aws-s3-client.html">
+            <div class="provider-card-head">
+              <h3 translate="no">AWS S3</h3>
+              <span class="provider-badge native">Native</span>
+            </div>
+            <p>Connect with IAM Access Keys or reuse your local <code>~/.aws/credentials</code> profile.</p>
+            <span class="provider-hub-meta">Setup guide &rarr;</span>
+          </a>
+          <a class="provider-hub-card" href="providers/google-cloud-storage-client.html">
+            <div class="provider-card-head">
+              <h3 translate="no">Google Cloud Storage</h3>
+              <span class="provider-badge native">Native</span>
+            </div>
+            <p>Service Account JSON, inline credentials, or local ADC &mdash; no S3 HMAC required.</p>
+            <span class="provider-hub-meta">Setup guide &rarr;</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="provider-group" data-provider-group>
+        <h2 class="guide-section-title">S3-Compatible Presets</h2>
+        <div class="provider-hub-grid">
+          <a class="provider-hub-card" href="providers/cloudflare-r2-client.html">
+            <div class="provider-card-head">
+              <h3 translate="no">Cloudflare R2</h3>
+              <span class="provider-badge">Zero egress</span>
+            </div>
+            <p>Paste your Account ID and R2 API Token &mdash; signing region defaults to <code>auto</code>.</p>
+            <span class="provider-hub-meta">Setup guide &rarr;</span>
+          </a>
+          <a class="provider-hub-card" href="providers/backblaze-b2-client.html">
+            <div class="provider-card-head">
+              <h3 translate="no">Backblaze B2</h3>
+              <span class="provider-badge">6 regions</span>
+            </div>
+            <p>Affordable cloud backups. Pick your bucket region and paste your Application Key.</p>
+            <span class="provider-hub-meta">Setup guide &rarr;</span>
+          </a>
+          <a class="provider-hub-card" href="providers/minio-client.html">
+            <div class="provider-card-head">
+              <h3 translate="no">MinIO / Self-hosted</h3>
+              <span class="provider-badge">Self-hosted</span>
+            </div>
+            <p>Local or private MinIO servers over HTTP or HTTPS with path-style routing built in.</p>
+            <span class="provider-hub-meta">Setup guide &rarr;</span>
+          </a>
+          <a class="provider-hub-card" href="providers/wasabi-client.html">
+            <div class="provider-card-head">
+              <h3 translate="no">Wasabi</h3>
+              <span class="provider-badge">13 regions</span>
+            </div>
+            <p>Flat-rate hot storage across 13 regions using IAM sub-user access keys.</p>
+            <span class="provider-hub-meta">Setup guide &rarr;</span>
+          </a>
+          <a class="provider-hub-card" href="providers/digitalocean-spaces-client.html">
+            <div class="provider-card-head">
+              <h3 translate="no">DigitalOcean Spaces</h3>
+              <span class="provider-badge">10 regions</span>
+            </div>
+            <p>Developer-friendly object storage using <code>API &rarr; Spaces Keys</code> and regional origin endpoints.</p>
+            <span class="provider-hub-meta">Setup guide &rarr;</span>
+          </a>
+          <a class="provider-hub-card" href="providers/hetzner-client.html">
+            <div class="provider-card-head">
+              <h3 translate="no">Hetzner Object Storage</h3>
+              <span class="provider-badge">EU</span>
+            </div>
+            <p>European buckets in <code>fsn1</code>, <code>nbg1</code>, and <code>hel1</code> with project-scoped S3 credentials.</p>
+            <span class="provider-hub-meta">Setup guide &rarr;</span>
+          </a>
+          <a class="provider-hub-card" href="providers/linode-client.html">
+            <div class="provider-card-head">
+              <h3 translate="no">Linode (Akamai)</h3>
+              <span class="provider-badge">13 regions</span>
+            </div>
+            <p>Akamai Connected Cloud buckets with regional endpoints and custom host support.</p>
+            <span class="provider-hub-meta">Setup guide &rarr;</span>
+          </a>
+          <a class="provider-hub-card" href="providers/vultr-client.html">
+            <div class="provider-card-head">
+              <h3 translate="no">Vultr Object Storage</h3>
+              <span class="provider-badge">11 regions</span>
+            </div>
+            <p>Global S3 storage using per-subscription credentials from the Vultr Overview tab.</p>
+            <span class="provider-hub-meta">Setup guide &rarr;</span>
+          </a>
+          <a class="provider-hub-card" href="providers/ibm-cos-client.html">
+            <div class="provider-card-head">
+              <h3 translate="no">IBM Cloud COS</h3>
+              <span class="provider-badge">HMAC</span>
+            </div>
+            <p>Enterprise object storage across 9 regions via Service Credentials with HMAC keys.</p>
+            <span class="provider-hub-meta">Setup guide &rarr;</span>
+          </a>
+          <a class="provider-hub-card" href="providers/oracle-oci-client.html">
+            <div class="provider-card-head">
+              <h3 translate="no">Oracle Cloud (OCI)</h3>
+              <span class="provider-badge">Namespace</span>
+            </div>
+            <p>OCI S3 Compatibility API with dedicated Namespace field and Customer Secret Keys.</p>
+            <span class="provider-hub-meta">Setup guide &rarr;</span>
+          </a>
+          <a class="provider-hub-card" href="providers/scaleway-client.html">
+            <div class="provider-card-head">
+              <h3 translate="no">Scaleway Object Storage</h3>
+              <span class="provider-badge">EU</span>
+            </div>
+            <p>EU-sovereign storage in <code>fr-par</code>, <code>nl-ams</code>, and <code>pl-waw</code> via IAM API keys.</p>
+            <span class="provider-hub-meta">Setup guide &rarr;</span>
+          </a>
+          <a class="provider-hub-card" href="providers/idrive-e2-client.html">
+            <div class="provider-card-head">
+              <h3 translate="no">IDrive e2</h3>
+              <span class="provider-badge">Auto region</span>
+            </div>
+            <p>Cost-effective backup storage using your unique regional endpoint with <code>auto</code> region.</p>
+            <span class="provider-hub-meta">Setup guide &rarr;</span>
+          </a>
+        </div>
+      </section>
+
+      <div class="provider-empty-state" id="providerEmptyState" hidden>
+        <p>No providers matched &ldquo;<span id="providerEmptyQuery"></span>&rdquo;.</p>
+        <button type="button" id="providerSearchClear">Clear search</button>
+      </div>
+
+      <section class="guide-cta">
+        <div class="guide-cta-copy">
+          <h2>Ready to manage all your buckets in one desktop app?</h2>
+          <p>30-day free trial on Windows, macOS, or Linux. Your credentials stay encrypted locally.</p>
+        </div>
+        <div class="guide-cta-actions">
+          <a href="unibucket.html#download" class="btn btn-primary">Download UniBucket</a>
+          <a href="unibucket.html" class="btn btn-secondary">Explore Features</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">
+        <svg class="footer-brand-logo" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor" width="24" height="24">
+          <g data-name="Group"><path data-name="Compound Path" d="m85.1 42.2-9.4-20a12.2 12.2 0 1 0-21.1-9.8l-27.7 3.7a12.2 12.2 0 1 0-12.4 18.1l-.2 25.6a12.2 12.2 0 1 0 11 20.1l23.8 10.7A12.2 12.2 0 0 0 71.8 82l10.6-15.6h1.5a12.2 12.2 0 0 0 1.3-24.3Zm-56.6-20V22l26.6-3.6a12 12 0 0 0 .9 1.9L36.3 46.5l-10-17.4a12.1 12.1 0 0 0 2.2-6.9m-4.3 40.5a12.2 12.2 0 0 0-3.9-2.3l.2-26.8 1.2-.5 10.7 18.7Zm24.1 21L28 74.6a11.9 11.9 0 0 0-.3-6.5l7.9-10.6 13.5 23.4a12 12 0 0 0-.8 2.8m14-9.9-2.1-.2a12.1 12.1 0 0 0-7.1 2.3L39.6 52.2l20.7-27.6 2.3 1.1Zm14.3-9.7-8.3 12.4.2-50.4 2.1-.6L79 43.2a12.1 12.1 0 0 0-2.3 20.9Z"/></g>
+        </svg>
+        LINKFUTURE
+      </div>
+      <ul class="footer-links">
+        <li><a href="unibucket.html">UniBucket</a></li>
+        <li><a href="providers.html">Providers</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="https://github.com/LinkFuture/linkfuture.github.io/releases" target="_blank" rel="noopener">Releases</a></li>
+        <li><a href="https://github.com/LinkFuture/linkfuture.github.io/issues" target="_blank" rel="noopener">Issues</a></li>
+      </ul>
+      <p class="footer-copy">&copy; <span class="copyright-year">2026</span> LinkFuture LLC</p>
+    </div>
+  </footer>
+
+  <script src="script.js?v=3"></script>
+</body>
+
+</html>

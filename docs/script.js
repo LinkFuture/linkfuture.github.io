@@ -25,29 +25,48 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ---------- Screenshot carousel ----------
+  const carouselEl = document.querySelector('.carousel');
   const slides = document.querySelectorAll('.carousel-slide');
   const dots = document.querySelectorAll('.carousel-dot');
+  const prevBtn = document.querySelector('.carousel-btn.prev');
+  const nextBtn = document.querySelector('.carousel-btn.next');
   let currentSlide = 0;
   let autoplayTimer;
+  let isPaused = false;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function goToSlide(index) {
+    if (!slides.length) return;
+    const nextIndex = (index + slides.length) % slides.length;
     slides[currentSlide].classList.remove('active');
-    dots[currentSlide].classList.remove('active');
-    currentSlide = index;
+    if (dots[currentSlide]) {
+      dots[currentSlide].classList.remove('active');
+      dots[currentSlide].removeAttribute('aria-current');
+    }
+    currentSlide = nextIndex;
     slides[currentSlide].classList.add('active');
-    dots[currentSlide].classList.add('active');
+    if (dots[currentSlide]) {
+      dots[currentSlide].classList.add('active');
+      dots[currentSlide].setAttribute('aria-current', 'true');
+    }
   }
 
   function nextSlide() {
-    goToSlide((currentSlide + 1) % slides.length);
+    goToSlide(currentSlide + 1);
   }
 
   function startAutoplay() {
+    if (prefersReducedMotion || isPaused || slides.length <= 1) return;
+    clearInterval(autoplayTimer);
     autoplayTimer = setInterval(nextSlide, 5000);
   }
 
-  function resetAutoplay() {
+  function stopAutoplay() {
     clearInterval(autoplayTimer);
+  }
+
+  function resetAutoplay() {
+    stopAutoplay();
     startAutoplay();
   }
 
@@ -58,7 +77,35 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  if (slides.length > 1) {
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      goToSlide(currentSlide - 1);
+      resetAutoplay();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      goToSlide(currentSlide + 1);
+      resetAutoplay();
+    });
+  }
+
+  if (carouselEl && slides.length > 1) {
+    carouselEl.addEventListener('mouseenter', () => { isPaused = true; stopAutoplay(); });
+    carouselEl.addEventListener('mouseleave', () => { isPaused = false; startAutoplay(); });
+    carouselEl.addEventListener('focusin', () => { isPaused = true; stopAutoplay(); });
+    carouselEl.addEventListener('focusout', () => { isPaused = false; startAutoplay(); });
+    carouselEl.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        goToSlide(currentSlide - 1);
+        resetAutoplay();
+      } else if (e.key === 'ArrowRight') {
+        goToSlide(currentSlide + 1);
+        resetAutoplay();
+      }
+    });
+    if (dots[0]) dots[0].setAttribute('aria-current', 'true');
     startAutoplay();
   }
 
@@ -97,7 +144,113 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ---------- Auto-resolve latest release download URLs ----------
   initDownloadButtons();
+
+  // ---------- Provider hub live search ----------
+  initProviderSearch();
+
+  // ---------- Guide table copy buttons for endpoints ----------
+  initGuideCodeCopy();
 });
+
+/**
+ * Progressive-enhancement filter for providers.html.
+ */
+function initProviderSearch() {
+  const input = document.getElementById('providerSearch');
+  if (!input) return;
+
+  const groups = Array.from(document.querySelectorAll('[data-provider-group]'));
+  const countEl = document.getElementById('providerSearchCount');
+  const emptyEl = document.getElementById('providerEmptyState');
+  const emptyQueryEl = document.getElementById('providerEmptyQuery');
+  const clearBtn = document.getElementById('providerSearchClear');
+  const total = document.querySelectorAll('.provider-hub-card').length;
+
+  const applyFilter = () => {
+    const q = input.value.trim().toLowerCase();
+    let visible = 0;
+
+    groups.forEach(group => {
+      const cards = Array.from(group.querySelectorAll('.provider-hub-card'));
+      let groupVisible = 0;
+      cards.forEach(card => {
+        let match = true;
+        if (q) {
+          const title = (card.querySelector('h3')?.textContent || '').toLowerCase();
+          const badge = (card.querySelector('.provider-badge')?.textContent || '').toLowerCase();
+          const codes = Array.from(card.querySelectorAll('code')).map(c => c.textContent.toLowerCase()).join(' ');
+          const desc = (card.querySelector('p')?.textContent || '').toLowerCase();
+          const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const wordMatch = new RegExp(`\\b${escaped}`, 'i');
+          match =
+            title.includes(q) ||
+            badge.includes(q) ||
+            codes.includes(q) ||
+            wordMatch.test(desc);
+        }
+        card.hidden = !match;
+        if (match) {
+          groupVisible += 1;
+          visible += 1;
+        }
+      });
+      group.hidden = groupVisible === 0;
+    });
+
+    if (countEl) {
+      countEl.textContent = q ? `${visible} of ${total} providers` : `${total} providers`;
+    }
+    if (emptyEl) {
+      emptyEl.hidden = visible > 0;
+      if (emptyQueryEl) emptyQueryEl.textContent = input.value.trim();
+    }
+  };
+
+  input.addEventListener('input', applyFilter);
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      input.value = '';
+      applyFilter();
+      input.focus();
+    });
+  }
+}
+
+/**
+ * Adds a lightweight copy button next to endpoint URLs in provider guide tables.
+ */
+function initGuideCodeCopy() {
+  const codes = document.querySelectorAll('.guide-table td code');
+  if (!codes.length || !navigator.clipboard) return;
+
+  codes.forEach(code => {
+    const text = code.textContent.trim();
+    if (!/^https?:\/\//i.test(text)) return;
+
+    const wrapper = document.createElement('span');
+    wrapper.className = 'guide-code-cell';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'guide-copy-btn';
+    btn.textContent = 'Copy';
+    btn.setAttribute('aria-label', `Copy ${text}`);
+
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = 'Copy';
+          btn.classList.remove('copied');
+        }, 1600);
+      }).catch(() => {});
+    });
+
+    code.parentNode.insertBefore(wrapper, code);
+    wrapper.appendChild(code);
+    wrapper.appendChild(btn);
+  });
+}
 
 /**
  * Automatically fetch the latest release assets from GitHub and bind direct download

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <title>Linode (Akamai) Object Storage Desktop Client &amp; Setup Guide — UniBucket</title>
+  <meta name="description"
+    content="Connect Linode (Akamai Connected Cloud) Object Storage to UniBucket on Windows, macOS, and Linux. Step-by-step guide to creating access keys and selecting regional endpoints." />
+  <link rel="canonical" href="https://www.linkfuture.net/providers/linode-client.html" />
+  <meta property="og:title" content="Linode (Akamai) Object Storage Desktop Client &amp; Setup Guide — UniBucket" />
+  <meta property="og:description" content="Create Akamai/Linode Object Storage access keys, pick your region, and connect in seconds with UniBucket." />
+  <meta property="og:url" content="https://www.linkfuture.net/providers/linode-client.html" />
+  <meta property="og:image" content="https://www.linkfuture.net/images/splash.jpg" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Linode (Akamai) Object Storage Desktop Client &amp; Setup Guide — UniBucket" />
+  <meta name="twitter:description" content="Create Akamai/Linode Object Storage access keys, pick your region, and connect in seconds with UniBucket." />
+  <meta name="twitter:image" content="https://www.linkfuture.net/images/splash.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.linkfuture.net/" },
+          { "@type": "ListItem", "position": 2, "name": "UniBucket", "item": "https://www.linkfuture.net/unibucket.html" },
+          { "@type": "ListItem", "position": 3, "name": "Providers", "item": "https://www.linkfuture.net/providers.html" },
+          { "@type": "ListItem", "position": 4, "name": "Linode (Akamai)", "item": "https://www.linkfuture.net/providers/linode-client.html" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to connect Linode (Akamai) Object Storage to UniBucket",
+        "step": [
+          { "@type": "HowToStep", "name": "Create an Object Storage Access Key", "text": "In Akamai Cloud Manager (Linode), go to Object Storage -> Access Keys and click Create Access Key. Grant read/write permissions for all buckets or specific buckets." },
+          { "@type": "HowToStep", "name": "Check your bucket cluster region", "text": "In Object Storage -> Buckets, note the region slug (such as us-east-1, eu-central-1, fr-par-1, or ap-south-1) where your bucket is hosted." },
+          { "@type": "HowToStep", "name": "Add the account in UniBucket", "text": "Choose Add Account -> S3 Compatible, select Linode (Akamai) Object Storage, pick your region so the endpoint auto-fills, and paste your Access Key and Secret Key." }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What endpoint format does Linode Object Storage use?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Classic regions use https://<region>.linodeobjects.com, such as https://us-east-1.linodeobjects.com or https://eu-central-1.linodeobjects.com. Newer Akamai E2/E3 endpoints are also supported by pasting the exact URL into Endpoint URL." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why can't I see buckets from another Linode region?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Each region has its own endpoint hostname. To browse buckets in a different cluster, add a separate account entry in UniBucket with that region selected." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/svg+xml" href="../images/linkfuture-favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" />
+  <link rel="stylesheet" href="../styles.css" />
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+
+<body>
+  <nav class="nav" id="nav">
+    <div class="container">
+      <a href="/" class="nav-brand">
+        <svg class="nav-brand-logo" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor" width="36" height="36">
+          <g data-name="Group"><path data-name="Compound Path" d="m85.1 42.2-9.4-20a12.2 12.2 0 1 0-21.1-9.8l-27.7 3.7a12.2 12.2 0 1 0-12.4 18.1l-.2 25.6a12.2 12.2 0 1 0 11 20.1l23.8 10.7A12.2 12.2 0 0 0 71.8 82l10.6-15.6h1.5a12.2 12.2 0 0 0 1.3-24.3Zm-56.6-20V22l26.6-3.6a12 12 0 0 0 .9 1.9L36.3 46.5l-10-17.4a12.1 12.1 0 0 0 2.2-6.9m-4.3 40.5a12.2 12.2 0 0 0-3.9-2.3l.2-26.8 1.2-.5 10.7 18.7Zm24.1 21L28 74.6a11.9 11.9 0 0 0-.3-6.5l7.9-10.6 13.5 23.4a12 12 0 0 0-.8 2.8m14-9.9-2.1-.2a12.1 12.1 0 0 0-7.1 2.3L39.6 52.2l20.7-27.6 2.3 1.1Zm14.3-9.7-8.3 12.4.2-50.4 2.1-.6L79 43.2a12.1 12.1 0 0 0-2.3 20.9Z"/></g>
+        </svg>
+        LINKFUTURE
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../unibucket.html#screenshots">Screenshots</a></li>
+        <li><a href="../unibucket.html#features">Features</a></li>
+        <li><a href="../providers.html" aria-current="page">Providers</a></li>
+        <li><a href="../unibucket.html#pricing">Pricing</a></li>
+        <li><a href="../unibucket.html#faq">FAQ</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../unibucket.html#download" class="nav-cta">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Download
+          </a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <main class="guide-page">
+    <div class="guide-container narrow">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="../unibucket.html">UniBucket</a>
+        <span aria-hidden="true">/</span>
+        <a href="../providers.html">Providers</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Linode (Akamai)</span>
+      </nav>
+
+      <header class="guide-header">
+        <h1>Connect <span class="gradient-text" translate="no">Linode (Akamai)</span> Object Storage to UniBucket</h1>
+        <p class="guide-lead">UniBucket is a native desktop GUI client for Akamai Connected Cloud (Linode) Object Storage on Windows, macOS, and Linux. Choose from 13 built-in regions, paste your access keys, and manage buckets with zero CLI overhead.</p>
+      </header>
+
+      <h2 class="guide-section-title">Connection Parameters</h2>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Akamai Cloud Manager Field</th>
+              <th>UniBucket Field</th>
+              <th>Example / Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Provider Preset</td>
+              <td>Provider Preset</td>
+              <td><code>Linode (Akamai) Object Storage</code></td>
+            </tr>
+            <tr>
+              <td>Cluster / Region</td>
+              <td>Region</td>
+              <td><code>us-east-1</code> (13 regions built in)</td>
+            </tr>
+            <tr>
+              <td>S3 Endpoint</td>
+              <td>Endpoint URL (auto-filled)</td>
+              <td><code>https://us-east-1.linodeobjects.com</code></td>
+            </tr>
+            <tr>
+              <td>Access Key</td>
+              <td>Access Key ID</td>
+              <td>From <em>Object Storage &rarr; Access Keys</em></td>
+            </tr>
+            <tr>
+              <td>Secret Key</td>
+              <td>Secret Access Key</td>
+              <td>Shown once when generated</td>
+            </tr>
+            <tr>
+              <td>Bucket name (optional)</td>
+              <td>Bucket</td>
+              <td>Only needed for limited-access keys</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="guide-section-title">How to Get Your Linode Object Storage Keys</h2>
+      <ol class="guide-steps">
+        <li>Sign in to <strong>Akamai Cloud Manager</strong> (Linode) and open <strong>Object Storage</strong> in the sidebar.</li>
+        <li>Switch to the <strong>Access Keys</strong> tab and click <strong>Create Access Key</strong>.</li>
+        <li>Enter a label, optionally restrict access to specific buckets with <em>Limited Access</em>, and select the target region(s).</li>
+        <li>Copy both the <strong>Access Key</strong> and <strong>Secret Key</strong> immediately before closing the modal.</li>
+        <li>Confirm your bucket&rsquo;s region slug under <em>Buckets</em> (for example <code>us-east-1</code>, <code>us-ord-1</code>, <code>eu-central-1</code>, <code>nl-ams-1</code>, or <code>jp-osa-1</code>).</li>
+        <li>Open UniBucket, click <strong>Add Account &rarr; S3 Compatible</strong>, pick <strong>Linode (Akamai) Object Storage</strong>, choose your region, paste your keys, and save.</li>
+      </ol>
+
+      <div class="guide-callout warn">
+        <h3>Common Pitfalls</h3>
+        <ul>
+          <li><strong>Region-scoped endpoints:</strong> Each Linode cluster has its own endpoint URL. You will only see buckets that belong to the selected region.</li>
+          <li><strong>Newer Akamai endpoint domains:</strong> If Cloud Manager shows a custom endpoint URL (such as a newer E2/E3 region host), paste that exact hostname into UniBucket&rsquo;s <em>Endpoint URL</em> field.</li>
+          <li><strong>Limited-access keys:</strong> If your key only has permission for one bucket, enter that bucket name in UniBucket&rsquo;s optional <em>Bucket</em> field.</li>
+        </ul>
+      </div>
+
+      <h2 class="guide-section-title">Frequently Asked Questions</h2>
+      <div class="guide-faq">
+        <details class="faq-item">
+          <summary>What endpoint format does Linode Object Storage use?</summary>
+          <p>Classic regions use <code>https://&lt;region&gt;.linodeobjects.com</code>, such as <code>https://us-east-1.linodeobjects.com</code> or <code>https://eu-central-1.linodeobjects.com</code>. Newer Akamai endpoints are also supported by pasting the exact URL into Endpoint URL.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why can&rsquo;t I see buckets from another Linode region?</summary>
+          <p>Each region has its own endpoint hostname. To browse buckets in a different cluster, add a separate account entry in UniBucket with that region selected.</p>
+        </details>
+      </div>
+
+      <nav class="guide-related" aria-label="Related setup guides">
+        <span>Related guides:</span>
+        <a href="digitalocean-spaces-client.html" translate="no">DigitalOcean Spaces</a>
+        <a href="vultr-client.html" translate="no">Vultr</a>
+        <a href="aws-s3-client.html" translate="no">AWS S3</a>
+        <a href="backblaze-b2-client.html" translate="no">Backblaze B2</a>
+      </nav>
+
+      <section class="guide-cta">
+        <div class="guide-cta-copy">
+          <h2>Try UniBucket with Linode (Akamai)</h2>
+        <p>30-day free trial &middot; One-time license &middot; Windows, macOS &amp; Linux. Your keys stay encrypted locally.</p>
+        </div>
+        <div class="guide-cta-actions">
+          <a href="../unibucket.html#download" class="btn btn-primary">Download UniBucket</a>
+          <a href="../providers.html" class="btn btn-secondary">All Providers</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">
+        <svg class="footer-brand-logo" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor" width="24" height="24">
+          <g data-name="Group"><path data-name="Compound Path" d="m85.1 42.2-9.4-20a12.2 12.2 0 1 0-21.1-9.8l-27.7 3.7a12.2 12.2 0 1 0-12.4 18.1l-.2 25.6a12.2 12.2 0 1 0 11 20.1l23.8 10.7A12.2 12.2 0 0 0 71.8 82l10.6-15.6h1.5a12.2 12.2 0 0 0 1.3-24.3Zm-56.6-20V22l26.6-3.6a12 12 0 0 0 .9 1.9L36.3 46.5l-10-17.4a12.1 12.1 0 0 0 2.2-6.9m-4.3 40.5a12.2 12.2 0 0 0-3.9-2.3l.2-26.8 1.2-.5 10.7 18.7Zm24.1 21L28 74.6a11.9 11.9 0 0 0-.3-6.5l7.9-10.6 13.5 23.4a12 12 0 0 0-.8 2.8m14-9.9-2.1-.2a12.1 12.1 0 0 0-7.1 2.3L39.6 52.2l20.7-27.6 2.3 1.1Zm14.3-9.7-8.3 12.4.2-50.4 2.1-.6L79 43.2a12.1 12.1 0 0 0-2.3 20.9Z"/></g>
+        </svg>
+        LINKFUTURE
+      </div>
+      <ul class="footer-links">
+        <li><a href="../unibucket.html">UniBucket</a></li>
+        <li><a href="../providers.html">Providers</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../privacy.html">Privacy Policy</a></li>
+        <li><a href="https://github.com/LinkFuture/linkfuture.github.io/releases" target="_blank" rel="noopener">Releases</a></li>
+        <li><a href="https://github.com/LinkFuture/linkfuture.github.io/issues" target="_blank" rel="noopener">Issues</a></li>
+      </ul>
+      <p class="footer-copy">&copy; <span class="copyright-year">2026</span> LinkFuture LLC</p>
+    </div>
+  </footer>
+
+  <script src="../script.js?v=3"></script>
+</body>
+
+</html>

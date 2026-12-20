@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <title>Cloudflare R2 Desktop Client &amp; Setup Guide — UniBucket</title>
+  <meta name="description"
+    content="Connect Cloudflare R2 to UniBucket on Windows, macOS, and Linux. Step-by-step guide to finding your Account ID, creating R2 S3 API keys, and fixing common setup errors." />
+  <link rel="canonical" href="https://www.linkfuture.net/providers/cloudflare-r2-client.html" />
+  <meta property="og:title" content="Cloudflare R2 Desktop Client &amp; Setup Guide — UniBucket" />
+  <meta property="og:description" content="Find your Cloudflare R2 Account ID and S3 API keys and connect in seconds with UniBucket." />
+  <meta property="og:url" content="https://www.linkfuture.net/providers/cloudflare-r2-client.html" />
+  <meta property="og:image" content="https://www.linkfuture.net/images/splash.jpg" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cloudflare R2 Desktop Client &amp; Setup Guide — UniBucket" />
+  <meta name="twitter:description" content="Find your Cloudflare R2 Account ID and S3 API keys and connect in seconds with UniBucket." />
+  <meta name="twitter:image" content="https://www.linkfuture.net/images/splash.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.linkfuture.net/" },
+          { "@type": "ListItem", "position": 2, "name": "UniBucket", "item": "https://www.linkfuture.net/unibucket.html" },
+          { "@type": "ListItem", "position": 3, "name": "Providers", "item": "https://www.linkfuture.net/providers.html" },
+          { "@type": "ListItem", "position": 4, "name": "Cloudflare R2", "item": "https://www.linkfuture.net/providers/cloudflare-r2-client.html" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to connect Cloudflare R2 to UniBucket",
+        "step": [
+          { "@type": "HowToStep", "name": "Copy your Cloudflare Account ID", "text": "Open the Cloudflare Dashboard, go to R2 Object Storage, and copy the Account ID shown in the right sidebar or in your R2 S3 API endpoint." },
+          { "@type": "HowToStep", "name": "Create an R2 API Token", "text": "Select Manage R2 API Tokens, click Create API Token, grant Object Read & Write permissions, and copy both Access Key ID and Secret Access Key." },
+          { "@type": "HowToStep", "name": "Add the account in UniBucket", "text": "Choose S3 Compatible, pick the Cloudflare R2 preset, paste your Account ID and keys, and keep Region set to auto." }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What region should I use for Cloudflare R2?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Use auto. Cloudflare R2 handles routing automatically and expects auto as the S3 signing region." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use my Cloudflare Global API Key?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. R2 S3 clients require an R2 API Token that provides an S3-compatible Access Key ID and Secret Access Key." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/svg+xml" href="../images/linkfuture-favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" />
+  <link rel="stylesheet" href="../styles.css" />
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+
+<body>
+  <nav class="nav" id="nav">
+    <div class="container">
+      <a href="/" class="nav-brand">
+        <svg class="nav-brand-logo" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor" width="36" height="36">
+          <g data-name="Group"><path data-name="Compound Path" d="m85.1 42.2-9.4-20a12.2 12.2 0 1 0-21.1-9.8l-27.7 3.7a12.2 12.2 0 1 0-12.4 18.1l-.2 25.6a12.2 12.2 0 1 0 11 20.1l23.8 10.7A12.2 12.2 0 0 0 71.8 82l10.6-15.6h1.5a12.2 12.2 0 0 0 1.3-24.3Zm-56.6-20V22l26.6-3.6a12 12 0 0 0 .9 1.9L36.3 46.5l-10-17.4a12.1 12.1 0 0 0 2.2-6.9m-4.3 40.5a12.2 12.2 0 0 0-3.9-2.3l.2-26.8 1.2-.5 10.7 18.7Zm24.1 21L28 74.6a11.9 11.9 0 0 0-.3-6.5l7.9-10.6 13.5 23.4a12 12 0 0 0-.8 2.8m14-9.9-2.1-.2a12.1 12.1 0 0 0-7.1 2.3L39.6 52.2l20.7-27.6 2.3 1.1Zm14.3-9.7-8.3 12.4.2-50.4 2.1-.6L79 43.2a12.1 12.1 0 0 0-2.3 20.9Z"/></g>
+        </svg>
+        LINKFUTURE
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../unibucket.html#screenshots">Screenshots</a></li>
+        <li><a href="../unibucket.html#features">Features</a></li>
+        <li><a href="../providers.html" aria-current="page">Providers</a></li>
+        <li><a href="../unibucket.html#pricing">Pricing</a></li>
+        <li><a href="../unibucket.html#faq">FAQ</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../unibucket.html#download" class="nav-cta">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Download
+          </a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <main class="guide-page">
+    <div class="guide-container narrow">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="../unibucket.html">UniBucket</a>
+        <span aria-hidden="true">/</span>
+        <a href="../providers.html">Providers</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Cloudflare R2</span>
+      </nav>
+
+      <header class="guide-header">
+        <h1>Connect <span class="gradient-text" translate="no">Cloudflare R2</span> to UniBucket</h1>
+        <p class="guide-lead">UniBucket is a native desktop GUI client for Cloudflare R2 on Windows, macOS, and Linux. Select the built-in R2 preset, paste your Account ID and R2 API Token, and browse, preview, and edit objects with zero egress fees.</p>
+      </header>
+
+      <h2 class="guide-section-title">Connection Parameters</h2>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Cloudflare Dashboard Field</th>
+              <th>UniBucket Field</th>
+              <th>Example / Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Provider Preset</td>
+              <td>Provider Preset</td>
+              <td><code>Cloudflare R2</code></td>
+            </tr>
+            <tr>
+              <td>Account ID</td>
+              <td>Cloudflare Account ID</td>
+              <td><code>a1b2c3d4e5f6...</code></td>
+            </tr>
+            <tr>
+              <td>Jurisdiction S3 Endpoint</td>
+              <td>Endpoint URL (auto-filled)</td>
+              <td><code>https://&lt;account-id&gt;.r2.cloudflarestorage.com</code></td>
+            </tr>
+            <tr>
+              <td>Region</td>
+              <td>Region (auto-filled)</td>
+              <td><code>auto</code></td>
+            </tr>
+            <tr>
+              <td>Access Key ID (from R2 token)</td>
+              <td>Access Key ID</td>
+              <td>32-character hex string</td>
+            </tr>
+            <tr>
+              <td>Secret Access Key (from R2 token)</td>
+              <td>Secret Access Key</td>
+              <td>64-character hex string</td>
+            </tr>
+            <tr>
+              <td>Bucket name (optional)</td>
+              <td>Bucket</td>
+              <td>Only needed for bucket-scoped tokens</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="guide-section-title">How to Get Your Cloudflare R2 Credentials</h2>
+      <ol class="guide-steps">
+        <li>Sign in to the <strong>Cloudflare Dashboard</strong> and open <strong>R2 Object Storage</strong>.</li>
+        <li>Copy your <strong>Account ID</strong> from the right-hand sidebar (or from your bucket&rsquo;s <em>Settings &rarr; S3 API</em> URL).</li>
+        <li>Click <strong>Manage R2 API Tokens</strong>, then click <strong>Create API Token</strong>.</li>
+        <li>Choose <strong>Object Read &amp; Write</strong> (or <em>Admin Read &amp; Write</em> if you want to list all buckets), select all buckets or specific buckets, and click <strong>Create API Token</strong>.</li>
+        <li>Copy the <strong>Access Key ID</strong> and <strong>Secret Access Key</strong> immediately &mdash; Cloudflare only shows the secret once.</li>
+        <li>Open UniBucket, click <strong>Add Account &rarr; S3 Compatible</strong>, select the <strong>Cloudflare R2</strong> preset, paste your Account ID and keys, and save.</li>
+      </ol>
+
+      <div class="guide-callout warn">
+        <h3>Common Pitfalls</h3>
+        <ul>
+          <li><strong>Do not include the bucket name in Endpoint URL.</strong> Use <code>https://&lt;account-id&gt;.r2.cloudflarestorage.com</code>, not <code>.../my-bucket</code>.</li>
+          <li><strong>Do not use your Cloudflare Global API Key.</strong> Only tokens created under <em>R2 &rarr; Manage R2 API Tokens</em> provide S3-compatible keys.</li>
+          <li><strong>EU or FedRAMP buckets:</strong> If your bucket uses a data-residency jurisdiction, replace the endpoint with <code>.eu.r2.cloudflarestorage.com</code> or <code>.fedramp.r2.cloudflarestorage.com</code>.</li>
+          <li><strong>Bucket-scoped token:</strong> If your token cannot list all buckets, enter the allowed bucket name in UniBucket&rsquo;s optional <em>Bucket</em> field.</li>
+        </ul>
+      </div>
+
+      <h2 class="guide-section-title">Frequently Asked Questions</h2>
+      <div class="guide-faq">
+        <details class="faq-item">
+          <summary>What region should I use for Cloudflare R2?</summary>
+          <p>Use <code>auto</code>. Cloudflare R2 handles routing automatically and expects <code>auto</code> as the S3 signing region.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I use my Cloudflare Global API Key?</summary>
+          <p>No. R2 S3 clients require an R2 API Token that provides an S3-compatible Access Key ID and Secret Access Key.</p>
+        </details>
+      </div>
+
+      <nav class="guide-related" aria-label="Related setup guides">
+        <span>Related guides:</span>
+        <a href="aws-s3-client.html" translate="no">AWS S3</a>
+        <a href="google-cloud-storage-client.html" translate="no">Google Cloud Storage</a>
+        <a href="backblaze-b2-client.html" translate="no">Backblaze B2</a>
+        <a href="minio-client.html" translate="no">MinIO</a>
+      </nav>
+
+      <section class="guide-cta">
+        <div class="guide-cta-copy">
+          <h2>Try UniBucket with Cloudflare R2</h2>
+        <p>30-day free trial &middot; One-time license &middot; Windows, macOS &amp; Linux. Your keys stay encrypted locally.</p>
+        </div>
+        <div class="guide-cta-actions">
+          <a href="../unibucket.html#download" class="btn btn-primary">Download UniBucket</a>
+          <a href="../providers.html" class="btn btn-secondary">All Providers</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">
+        <svg class="footer-brand-logo" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor" width="24" height="24">
+          <g data-name="Group"><path data-name="Compound Path" d="m85.1 42.2-9.4-20a12.2 12.2 0 1 0-21.1-9.8l-27.7 3.7a12.2 12.2 0 1 0-12.4 18.1l-.2 25.6a12.2 12.2 0 1 0 11 20.1l23.8 10.7A12.2 12.2 0 0 0 71.8 82l10.6-15.6h1.5a12.2 12.2 0 0 0 1.3-24.3Zm-56.6-20V22l26.6-3.6a12 12 0 0 0 .9 1.9L36.3 46.5l-10-17.4a12.1 12.1 0 0 0 2.2-6.9m-4.3 40.5a12.2 12.2 0 0 0-3.9-2.3l.2-26.8 1.2-.5 10.7 18.7Zm24.1 21L28 74.6a11.9 11.9 0 0 0-.3-6.5l7.9-10.6 13.5 23.4a12 12 0 0 0-.8 2.8m14-9.9-2.1-.2a12.1 12.1 0 0 0-7.1 2.3L39.6 52.2l20.7-27.6 2.3 1.1Zm14.3-9.7-8.3 12.4.2-50.4 2.1-.6L79 43.2a12.1 12.1 0 0 0-2.3 20.9Z"/></g>
+        </svg>
+        LINKFUTURE
+      </div>
+      <ul class="footer-links">
+        <li><a href="../unibucket.html">UniBucket</a></li>
+        <li><a href="../providers.html">Providers</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../privacy.html">Privacy Policy</a></li>
+        <li><a href="https://github.com/LinkFuture/linkfuture.github.io/releases" target="_blank" rel="noopener">Releases</a></li>
+        <li><a href="https://github.com/LinkFuture/linkfuture.github.io/issues" target="_blank" rel="noopener">Issues</a></li>
+      </ul>
+      <p class="footer-copy">&copy; <span class="copyright-year">2026</span> LinkFuture LLC</p>
+    </div>
+  </footer>
+
+  <script src="../script.js?v=3"></script>
+</body>
+
+</html>

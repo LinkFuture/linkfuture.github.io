@@ -4,14 +4,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
   <title>About Us — LinkFuture LLC</title>
   <meta name="description" content="Learn more about LinkFuture LLC and our mission to build intuitive cloud tools." />
   <link rel="canonical" href="https://www.linkfuture.net/about.html" />
   <meta property="og:title" content="About Us — LinkFuture LLC" />
   <meta property="og:description" content="Learn more about LinkFuture LLC and our mission to build intuitive cloud tools." />
   <meta property="og:url" content="https://www.linkfuture.net/about.html" />
+  <meta property="og:image" content="https://www.linkfuture.net/images/splash.jpg" />
   <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="About Us — LinkFuture LLC" />
+  <meta name="twitter:description" content="Learn more about LinkFuture LLC and our mission to build intuitive cloud tools." />
+  <meta name="twitter:image" content="https://www.linkfuture.net/images/splash.jpg" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" type="image/svg+xml" href="images/linkfuture-favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,33 +24,6 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" />
   <link rel="stylesheet" href="styles.css" />
   <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
-  <style>
-    .content-page {
-      padding: 120px 0 80px;
-      min-height: calc(100vh - 200px);
-    }
-    .content-page h1 {
-      margin-bottom: 30px;
-      font-size: 3rem;
-      text-align: center;
-    }
-    .content-page h2 {
-      margin-top: 40px;
-      margin-bottom: 20px;
-      font-size: 2rem;
-    }
-    .content-page p {
-      font-size: 1.1rem;
-      line-height: 1.8;
-      margin-bottom: 20px;
-      color: var(--text-off);
-    }
-    .content-container {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-  </style>
 </head>
 
 <body>
@@ -54,7 +32,7 @@
   <nav class="nav" id="nav">
     <div class="container">
       <a href="/" class="nav-brand">
-        <svg class="nav-brand-logo" viewBox="0 0 100 100" fill="currentColor" width="36" height="36">
+        <svg class="nav-brand-logo" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor" width="36" height="36">
           <g data-name="Group"><path data-name="Compound Path" d="m85.1 42.2-9.4-20a12.2 12.2 0 1 0-21.1-9.8l-27.7 3.7a12.2 12.2 0 1 0-12.4 18.1l-.2 25.6a12.2 12.2 0 1 0 11 20.1l23.8 10.7A12.2 12.2 0 0 0 71.8 82l10.6-15.6h1.5a12.2 12.2 0 0 0 1.3-24.3Zm-56.6-20V22l26.6-3.6a12 12 0 0 0 .9 1.9L36.3 46.5l-10-17.4a12.1 12.1 0 0 0 2.2-6.9m-4.3 40.5a12.2 12.2 0 0 0-3.9-2.3l.2-26.8 1.2-.5 10.7 18.7Zm24.1 21L28 74.6a11.9 11.9 0 0 0-.3-6.5l7.9-10.6 13.5 23.4a12 12 0 0 0-.8 2.8m14-9.9-2.1-.2a12.1 12.1 0 0 0-7.1 2.3L39.6 52.2l20.7-27.6 2.3 1.1Zm14.3-9.7-8.3 12.4.2-50.4 2.1-.6L79 43.2a12.1 12.1 0 0 0-2.3 20.9Z"/></g>
         </svg>
         LINKFUTURE
@@ -62,11 +40,12 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="unibucket.html#screenshots">Screenshots</a></li>
         <li><a href="unibucket.html#features">Features</a></li>
+        <li><a href="providers.html">Providers</a></li>
         <li><a href="unibucket.html#pricing">Pricing</a></li>
         <li><a href="unibucket.html#faq">FAQ</a></li>
-        <li><a href="about.html">About Us</a></li>
+        <li><a href="about.html" aria-current="page">About Us</a></li>
         <li><a href="unibucket.html#download" class="nav-cta">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
               <polyline points="7 10 12 15 17 10" />
@@ -76,7 +55,7 @@
           </a></li>
       </ul>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round">
           <line x1="3" y1="6" x2="21" y2="6" />
           <line x1="3" y1="12" x2="21" y2="12" />
@@ -87,19 +66,31 @@
   </nav>
 
   <!-- ===== About Content ===== -->
-  <main class="content-page">
-    <div class="content-container reveal">
+  <main class="guide-page">
+    <div class="guide-container narrow doc-content">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">About Us</span>
+      </nav>
+
       <h1>About <span class="gradient-text">LinkFuture LLC</span></h1>
-      
-      <p>Located in the heart of the Pacific Northwest—Bothell, Washington—LinkFuture LLC is an independent software studio dedicated to building high-performance, developer-centric tools.</p>
+
+      <p>Located in the heart of the Pacific Northwest &mdash; Bothell, Washington &mdash; LinkFuture LLC is an independent software studio dedicated to building high-performance, developer-centric tools.</p>
 
       <h2>Our Mission</h2>
-      <p>We believe that cloud management shouldn't feel like a chore. Our goal is to bridge the gap between complex cloud infrastructures and a seamless desktop experience. We build the tools we wanted to use ourselves: software that is fast, intuitive, and stays out of your way.</p>
+      <p>We believe that cloud management shouldn&rsquo;t feel like a chore. Our goal is to bridge the gap between complex cloud infrastructures and a seamless desktop experience. We build the tools we wanted to use ourselves: software that is fast, intuitive, and stays out of your way.</p>
 
       <h2>Security &amp; Trust First</h2>
-      <p>As developers, we understand that your cloud credentials are your "keys to the kingdom." That’s why we architect our flagship product, UniBucket, with a "Local-First" philosophy. Your keys never touch our servers; they stay encrypted on your machine, exactly where they belong.</p>
+      <p>As developers, we understand that your cloud credentials are your &ldquo;keys to the kingdom.&rdquo; That&rsquo;s why we architect our flagship product, UniBucket, with a local-first philosophy. Your keys never touch our servers; they stay encrypted on your machine, exactly where they belong.</p>
 
-      <p>When you choose a LinkFuture product, you're not just getting a tool—you're getting a commitment to privacy, performance, and professional-grade engineering.</p>
+      <p>When you choose a LinkFuture product, you&rsquo;re not just getting a tool &mdash; you&rsquo;re getting a commitment to privacy, performance, and professional-grade engineering.</p>
+
+      <div class="doc-contact-row">
+        <a href="unibucket.html" class="btn btn-primary">Explore UniBucket</a>
+        <a href="mailto:info@linkfuture.net" class="btn btn-secondary">info@linkfuture.net</a>
+        <a href="https://github.com/LinkFuture" class="btn btn-secondary" target="_blank" rel="noopener">GitHub</a>
+      </div>
     </div>
   </main>
 
@@ -107,24 +98,24 @@
   <footer class="footer">
     <div class="container">
       <div class="footer-brand">
-        <svg class="footer-brand-logo" viewBox="0 0 100 100" fill="currentColor" width="24" height="24">
+        <svg class="footer-brand-logo" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor" width="24" height="24">
           <g data-name="Group"><path data-name="Compound Path" d="m85.1 42.2-9.4-20a12.2 12.2 0 1 0-21.1-9.8l-27.7 3.7a12.2 12.2 0 1 0-12.4 18.1l-.2 25.6a12.2 12.2 0 1 0 11 20.1l23.8 10.7A12.2 12.2 0 0 0 71.8 82l10.6-15.6h1.5a12.2 12.2 0 0 0 1.3-24.3Zm-56.6-20V22l26.6-3.6a12 12 0 0 0 .9 1.9L36.3 46.5l-10-17.4a12.1 12.1 0 0 0 2.2-6.9m-4.3 40.5a12.2 12.2 0 0 0-3.9-2.3l.2-26.8 1.2-.5 10.7 18.7Zm24.1 21L28 74.6a11.9 11.9 0 0 0-.3-6.5l7.9-10.6 13.5 23.4a12 12 0 0 0-.8 2.8m14-9.9-2.1-.2a12.1 12.1 0 0 0-7.1 2.3L39.6 52.2l20.7-27.6 2.3 1.1Zm14.3-9.7-8.3 12.4.2-50.4 2.1-.6L79 43.2a12.1 12.1 0 0 0-2.3 20.9Z"/></g>
         </svg>
         LINKFUTURE
       </div>
       <ul class="footer-links">
+        <li><a href="unibucket.html">UniBucket</a></li>
+        <li><a href="providers.html">Providers</a></li>
         <li><a href="about.html">About Us</a></li>
         <li><a href="privacy.html">Privacy Policy</a></li>
-        <li><a href="https://github.com/LinkFuture/linkfuture.github.io/releases" target="_blank"
-            rel="noopener">Releases</a></li>
-        <li><a href="https://github.com/LinkFuture/linkfuture.github.io/issues" target="_blank" rel="noopener">Issues</a>
-        </li>
+        <li><a href="https://github.com/LinkFuture/linkfuture.github.io/releases" target="_blank" rel="noopener">Releases</a></li>
+        <li><a href="https://github.com/LinkFuture/linkfuture.github.io/issues" target="_blank" rel="noopener">Issues</a></li>
       </ul>
       <p class="footer-copy">&copy; <span class="copyright-year">2026</span> LinkFuture LLC</p>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=3"></script>
 </body>
 
 </html>

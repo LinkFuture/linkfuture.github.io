@@ -13,6 +13,24 @@
 
 - [Home](https://www.linkfuture.net/): LinkFuture LLC overview and products.
 - [UniBucket](https://www.linkfuture.net/unibucket.html): Features, supported cloud storage providers, screenshots, FAQ, and downloads.
+- [Supported Providers](https://www.linkfuture.net/providers.html): Overview and setup guides for all 14+ supported cloud storage providers.
 - [About Us](https://www.linkfuture.net/about.html): Background on LinkFuture LLC.
 - [Privacy Policy](https://www.linkfuture.net/privacy.html): Privacy practices for UniBucket and LinkFuture LLC.
 - [GitHub](https://github.com/LinkFuture): Official LinkFuture GitHub organization and releases.
+
+## Setup Guides
+
+- [AWS S3 Setup Guide](https://www.linkfuture.net/providers/aws-s3-client.html): Connect AWS S3 with IAM Access Keys or local AWS CLI profiles.
+- [Google Cloud Storage Setup Guide](https://www.linkfuture.net/providers/google-cloud-storage-client.html): Connect GCS natively with Service Account JSON, inline credentials, or ADC.
+- [Cloudflare R2 Setup Guide](https://www.linkfuture.net/providers/cloudflare-r2-client.html): Find your Account ID, create R2 API tokens, and use region `auto`.
+- [Backblaze B2 Setup Guide](https://www.linkfuture.net/providers/backblaze-b2-client.html): Create an Application Key and connect via B2's regional S3 endpoint.
+- [MinIO Setup Guide](https://www.linkfuture.net/providers/minio-client.html): Connect local or self-hosted MinIO instances with path-style routing.
+- [Wasabi Setup Guide](https://www.linkfuture.net/providers/wasabi-client.html): Create IAM sub-user access keys and connect across 13 Wasabi regions.
+- [DigitalOcean Spaces Setup Guide](https://www.linkfuture.net/providers/digitalocean-spaces-client.html): Generate Spaces Keys and connect across 10 datacenter regions.
+- [Hetzner Object Storage Setup Guide](https://www.linkfuture.net/providers/hetzner-client.html): Create project S3 credentials for `fsn1`, `nbg1`, and `hel1`.
+- [Linode (Akamai) Setup Guide](https://www.linkfuture.net/providers/linode-client.html): Create Object Storage access keys across 13 Akamai/Linode regions.
+- [Vultr Object Storage Setup Guide](https://www.linkfuture.net/providers/vultr-client.html): Find subscription S3 credentials and connect across 11 Vultr regions.
+- [IBM Cloud COS Setup Guide](https://www.linkfuture.net/providers/ibm-cos-client.html): Enable HMAC credentials in Service Credentials for 9 IBM COS regions.
+- [Oracle Cloud (OCI) Setup Guide](https://www.linkfuture.net/providers/oracle-oci-client.html): Find your Namespace and generate Customer Secret Keys for OCI S3 compatibility.
+- [Scaleway Object Storage Setup Guide](https://www.linkfuture.net/providers/scaleway-client.html): Generate IAM API keys for `fr-par`, `nl-ams`, and `pl-waw`.
+- [IDrive e2 Setup Guide](https://www.linkfuture.net/providers/idrive-e2-client.html): Connect custom regional IDrive e2 endpoints with region `auto`.
