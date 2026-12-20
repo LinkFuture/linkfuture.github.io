@@ -1221,12 +1221,34 @@ img {
     flex-direction: column;
     text-align: center;
   }
+
+  .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 20px;
+  }
 }
 
 @media (max-width: 480px) {
+  .hero-badge {
+    font-size: 0.72rem;
+    padding: 6px 12px;
+    gap: 6px;
+  }
+
   .hero-actions {
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
+    width: 100%;
+    max-width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+    gap: 12px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
   }
 
   .hero-platforms {
@@ -1854,6 +1876,21 @@ a.provider-hub-card:focus-visible,
   .guide-cta-actions {
     justify-content: flex-start;
     width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .guide-cta-actions,
+  .doc-contact-row {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .guide-cta-actions .btn,
+  .doc-contact-row .btn {
+    width: 100%;
+    justify-content: center;
   }
 }
 
