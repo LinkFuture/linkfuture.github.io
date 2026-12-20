@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0c0c0f" />
+  <title>UniBucket vs Cyberduck, Transmit, S3 Browser &amp; R2 Clients</title>
+  <meta name="description"
+    content="Compare UniBucket with the Cloudflare R2 dashboard, Cyberduck, R2-only desktop clients, Transmit 5, and S3 Browser across platforms, cloud support, editing, and pricing." />
+  <link rel="canonical" href="https://www.linkfuture.net/compare.html" />
+  <meta name="keywords"
+    content="UniBucket vs Cyberduck, Cloudflare R2 desktop client comparison, Cyberduck alternative, Transmit alternative, S3 Browser alternative, R2 GUI client" />
+  <meta property="og:title" content="UniBucket vs Cyberduck, Transmit, S3 Browser &amp; R2 Clients" />
+  <meta property="og:description"
+    content="Side-by-side comparison of object storage desktop clients for Cloudflare R2, AWS S3, and Google Cloud Storage." />
+  <meta property="og:url" content="https://www.linkfuture.net/compare.html" />
+  <meta property="og:image" content="https://www.linkfuture.net/images/splash.jpg" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="UniBucket vs Cyberduck, Transmit, S3 Browser &amp; R2 Clients" />
+  <meta name="twitter:description"
+    content="Side-by-side comparison of object storage desktop clients for Cloudflare R2, AWS S3, and Google Cloud Storage." />
+  <meta name="twitter:image" content="https://www.linkfuture.net/images/splash.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://www.linkfuture.net/unibucket.html#software",
+        "name": "UniBucket",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows, macOS, Linux",
+        "url": "https://www.linkfuture.net/unibucket.html",
+        "downloadUrl": "https://github.com/LinkFuture/linkfuture.github.io/releases",
+        "softwareVersion": "0.9.1",
+        "image": "https://www.linkfuture.net/images/icon.png",
+        "description": "UniBucket is a cross-platform desktop app for Windows, macOS, and Linux to browse, upload, preview, and edit files across AWS S3, Google Cloud Storage, Cloudflare R2, MinIO, Backblaze B2, DigitalOcean Spaces, and Wasabi.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "UniBucket - Personal",
+            "price": "19.99",
+            "priceCurrency": "USD",
+            "description": "One-time purchase. 1 license key for non-commercial use on up to 2 devices across Windows, macOS, and Linux.",
+            "url": "https://buy.polar.sh/polar_cl_kUsV6vewgustW7Z8kqILKCMUCdCJKwEuduFAS2sFieV"
+          },
+          {
+            "@type": "Offer",
+            "name": "UniBucket - Team",
+            "price": "59.99",
+            "priceCurrency": "USD",
+            "description": "One-time purchase. 1 license key for team and business use on up to 5 devices across Windows, macOS, and Linux.",
+            "url": "https://buy.polar.sh/polar_cl_kUsV6vewgustW7Z8kqILKCMUCdCJKwEuduFAS2sFieV"
+          },
+          {
+            "@type": "Offer",
+            "name": "UniBucket - Enterprise",
+            "price": "99.99",
+            "priceCurrency": "USD",
+            "description": "One-time purchase. 1 license key for enterprise and organizational use on up to 10 devices across Windows, macOS, and Linux.",
+            "url": "https://buy.polar.sh/polar_cl_kUsV6vewgustW7Z8kqILKCMUCdCJKwEuduFAS2sFieV"
+          }
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "LinkFuture",
+          "legalName": "Link Future LLC",
+          "url": "https://www.linkfuture.net/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.linkfuture.net/" },
+          { "@type": "ListItem", "position": 2, "name": "UniBucket", "item": "https://www.linkfuture.net/unibucket.html" },
+          { "@type": "ListItem", "position": 3, "name": "Compare Clients", "item": "https://www.linkfuture.net/compare.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the best desktop client for Cloudflare R2, AWS S3, and Google Cloud Storage?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "UniBucket is built specifically for teams and developers managing Cloudflare R2, AWS S3, Google Cloud Storage, and other S3-compatible buckets in one cross-platform app on Windows, macOS, and Linux. Cyberduck is a strong free option on macOS and Windows if you also need FTP, SFTP, or WebDAV."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which object storage desktop client works on Windows, macOS, and Linux?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "UniBucket runs on Windows 10/11 (x64), macOS (Apple Silicon and Intel), and Linux (x86_64 AppImage), with one license key valid across all three platforms. By contrast, Cyberduck is available on macOS and Windows, Transmit 5 is macOS only, and S3 Browser is Windows only."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I edit JSON or code files in Cloudflare R2 or S3 without downloading them?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. UniBucket includes an integrated code editor powered by VS Code technology with syntax highlighting and validation, plus built-in JSON formatting and a Markdown editor and previewer. General transfer tools like Cyberduck typically hand files off to an external editor on your computer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does UniBucket pricing compare to Transmit 5, S3 Browser, and R2-only clients?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "UniBucket offers a 30-day free trial followed by a one-time purchase: $19.99 Personal (non-commercial, up to 2 devices), $59.99 Team (commercial, up to 5), or $99.99 Enterprise (up to 10) with no subscription. Transmit 5 is $45 one-time direct (or $24.99/year on the Mac App Store), S3 Browser Pro is $49.99 one-time for commercial use, and R2-only clients like R2Client and R2 Desk Pro are roughly $19.90–$29.90 one-time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should I choose Cyberduck or Transmit instead of UniBucket?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Choose Cyberduck if you want free open-source software on macOS or Windows and need traditional protocols like FTP, SFTP, or WebDAV. Choose Transmit 5 if you work exclusively on macOS and want a mature native Mac file transfer app. UniBucket focuses strictly on object storage with built-in previews, code editing, and Linux support."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my API keys uploaded to UniBucket or LinkFuture servers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. UniBucket is local-first: cloud credentials are encrypted on your computer using your operating system's secure storage, and file transfers move directly between your machine and your cloud provider such as Cloudflare R2, AWS S3, or Google Cloud Storage."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/svg+xml" href="images/linkfuture-favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="styles.css?v=7" />
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+
+<body>
+  <nav class="nav" id="nav">
+    <div class="container">
+      <a href="/" class="nav-brand">
+        <svg class="nav-brand-logo" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor" width="36" height="36">
+          <g data-name="Group"><path data-name="Compound Path" d="m85.1 42.2-9.4-20a12.2 12.2 0 1 0-21.1-9.8l-27.7 3.7a12.2 12.2 0 1 0-12.4 18.1l-.2 25.6a12.2 12.2 0 1 0 11 20.1l23.8 10.7A12.2 12.2 0 0 0 71.8 82l10.6-15.6h1.5a12.2 12.2 0 0 0 1.3-24.3Zm-56.6-20V22l26.6-3.6a12 12 0 0 0 .9 1.9L36.3 46.5l-10-17.4a12.1 12.1 0 0 0 2.2-6.9m-4.3 40.5a12.2 12.2 0 0 0-3.9-2.3l.2-26.8 1.2-.5 10.7 18.7Zm24.1 21L28 74.6a11.9 11.9 0 0 0-.3-6.5l7.9-10.6 13.5 23.4a12 12 0 0 0-.8 2.8m14-9.9-2.1-.2a12.1 12.1 0 0 0-7.1 2.3L39.6 52.2l20.7-27.6 2.3 1.1Zm14.3-9.7-8.3 12.4.2-50.4 2.1-.6L79 43.2a12.1 12.1 0 0 0-2.3 20.9Z"/></g>
+        </svg>
+        LINKFUTURE
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="unibucket.html#screenshots">Screenshots</a></li>
+        <li><a href="unibucket.html#features">Features</a></li>
+        <li><a href="providers.html">Providers</a></li>
+        <li><a href="compare.html" aria-current="page">Compare</a></li>
+        <li><a href="unibucket.html#pricing">Pricing</a></li>
+        <li><a href="unibucket.html#faq">FAQ</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="unibucket.html#download" class="nav-cta">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Download
+          </a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <main class="guide-page">
+    <div class="guide-container wide">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="unibucket.html">UniBucket</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Compare Clients</span>
+      </nav>
+
+      <header class="guide-header">
+        <h1><span class="gradient-text" translate="no">UniBucket</span> vs Cloudflare R2 Dashboard, Cyberduck, Transmit &amp; S3 Browser</h1>
+        <p class="guide-lead">An honest, side-by-side comparison of popular desktop clients and web consoles for Cloudflare R2, AWS S3, Google Cloud Storage, and S3-compatible object storage.</p>
+        <div class="aeo-answer">
+          <strong>Short answer:</strong> If you manage <strong>Cloudflare R2, AWS S3, and Google Cloud Storage</strong> together across Windows, macOS, and Linux &mdash; and want to preview files and edit JSON, code, or Markdown inside the app &mdash; <strong>UniBucket</strong> is purpose-built for that workflow. If you need FTP/SFTP/WebDAV, prefer a single-OS native tool, or only use R2 operations, Cyberduck, Transmit 5, S3 Browser, or an R2-only client may fit better.
+        </div>
+        <div class="compare-jump-links" aria-label="Jump to section">
+          <a href="unibucket.html#download" class="is-primary">
+            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Download 30-day trial
+          </a>
+          <a href="#matrix-heading">Jump to matrix</a>
+          <a href="#pick-heading">When to choose</a>
+          <a href="#faq-heading">FAQ</a>
+        </div>
+        <div class="compare-meta">
+          <span>Pricing and platform facts verified December 2026</span>
+          <span><a href="providers.html">See setup guides for 14+ cloud providers</a></span>
+        </div>
+      </header>
+
+      <section aria-labelledby="matrix-heading">
+        <h2 class="guide-section-title" id="matrix-heading">Side-by-Side Comparison Matrix</h2>
+        <p class="compare-section-intro">Scroll horizontally on smaller screens to compare all six columns. Every cell reflects each vendor&rsquo;s public website and documentation as of December 2026.</p>
+
+        <div class="compare-table-outer">
+          <div class="compare-table-wrap" role="region" aria-label="Object storage client comparison table" tabindex="0">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col" class="sticky-col">Feature</th>
+                  <th scope="col" class="is-unibucket">UniBucket<span class="col-sub">Multi-cloud GUI</span></th>
+                  <th scope="col">Cloudflare R2<span class="col-sub">Web dashboard</span></th>
+                  <th scope="col">Cyberduck<span class="col-sub">Open-source transfer</span></th>
+                  <th scope="col">R2-only Clients<span class="col-sub">R2Client / R2 Desk Pro</span></th>
+                  <th scope="col">Transmit 5<span class="col-sub">macOS transfer app</span></th>
+                  <th scope="col">S3 Browser<span class="col-sub">Windows S3 client</span></th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr class="compare-group-row">
+                  <th colspan="7" scope="colgroup"><span class="compare-group-label">Platforms &amp; Cloud Support</span></th>
+                </tr>
+                <tr>
+                  <th scope="row">App type</th>
+                  <td class="is-unibucket">Desktop app</td>
+                  <td>Web console</td>
+                  <td>Desktop app</td>
+                  <td>Desktop app</td>
+                  <td>Desktop app</td>
+                  <td>Desktop app</td>
+                </tr>
+                <tr>
+                  <th scope="row">Platforms</th>
+                  <td class="is-unibucket"><span class="compare-badge-yes">Windows, macOS &amp; Linux</span><br />x64, arm64/x64, AppImage</td>
+                  <td>Any modern browser</td>
+                  <td><span class="compare-badge-partial">macOS &amp; Windows</span><br /><span class="compare-badge-no">(no Linux build)</span></td>
+                  <td><span class="compare-badge-yes">Windows, macOS &amp; Linux</span></td>
+                  <td><span class="compare-badge-partial">macOS only</span><br /><span class="compare-badge-no">(no Windows/Linux)</span></td>
+                  <td><span class="compare-badge-partial">Windows only</span><br /><span class="compare-badge-no">(no macOS/Linux)</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Cloudflare R2</th>
+                  <td class="is-unibucket"><span class="compare-badge-yes">Yes</span> (S3 API)</td>
+                  <td><span class="compare-badge-yes">Yes</span> (native)</td>
+                  <td><span class="compare-badge-yes">Yes</span> (S3 profile)</td>
+                  <td><span class="compare-badge-yes">Yes</span> (native focus)</td>
+                  <td><span class="compare-badge-yes">Yes</span> (S3 API)</td>
+                  <td><span class="compare-badge-yes">Yes</span> (S3-compatible)</td>
+                </tr>
+                <tr>
+                  <th scope="row">AWS S3</th>
+                  <td class="is-unibucket"><span class="compare-badge-yes">Yes</span> (keys &amp; AWS profiles)</td>
+                  <td><span class="compare-badge-no">No</span></td>
+                  <td><span class="compare-badge-yes">Yes</span></td>
+                  <td><span class="compare-badge-no">Not listed</span></td>
+                  <td><span class="compare-badge-yes">Yes</span></td>
+                  <td><span class="compare-badge-yes">Yes</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Google Cloud Storage</th>
+                  <td class="is-unibucket"><span class="compare-badge-yes">Yes</span> (Service Account &amp; Application Default Credentials)</td>
+                  <td><span class="compare-badge-no">No</span></td>
+                  <td><span class="compare-badge-yes">Yes</span></td>
+                  <td><span class="compare-badge-no">Not listed</span></td>
+                  <td><span class="compare-badge-partial">Via S3 compatibility keys (HMAC)</span></td>
+                  <td><span class="compare-badge-no">Not native</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Other S3-compatible</th>
+                  <td class="is-unibucket"><span class="compare-badge-yes">Yes</span> (MinIO, B2, Wasabi, Spaces &amp; more)</td>
+                  <td><span class="compare-badge-no">No</span></td>
+                  <td><span class="compare-badge-yes">Yes</span> (many profiles)</td>
+                  <td><span class="compare-badge-no">R2-focused</span></td>
+                  <td><span class="compare-badge-yes">Yes</span></td>
+                  <td><span class="compare-badge-yes">Yes</span> (Free tier capped at 2)</td>
+                </tr>
+                <tr>
+                  <th scope="row">FTP / SFTP / WebDAV</th>
+                  <td class="is-unibucket"><span class="compare-badge-no">No</span> (object storage only)</td>
+                  <td><span class="compare-badge-no">No</span></td>
+                  <td><span class="compare-badge-yes">Yes</span></td>
+                  <td><span class="compare-badge-no">No</span></td>
+                  <td><span class="compare-badge-yes">Yes</span></td>
+                  <td><span class="compare-badge-no">No</span></td>
+                </tr>
+              </tbody>
+
+              <tbody>
+                <tr class="compare-group-row">
+                  <th colspan="7" scope="colgroup"><span class="compare-group-label">Workflow, Preview &amp; Editing</span></th>
+                </tr>
+                <tr>
+                  <th scope="row">In-app editing</th>
+                  <td class="is-unibucket"><span class="compare-badge-yes">Built-in code editor</span> (VS Code tech), JSON &amp; Markdown</td>
+                  <td><span class="compare-badge-no">Basic browser workflows</span></td>
+                  <td><span class="compare-badge-partial">External editor</span></td>
+                  <td><span class="compare-badge-no">Not highlighted</span></td>
+                  <td><span class="compare-badge-partial">External editor / Quick Look</span></td>
+                  <td><span class="compare-badge-partial">External editor</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Built-in preview</th>
+                  <td class="is-unibucket"><span class="compare-badge-yes">Yes</span> (images, PDFs, text, code, Word &amp; spreadsheets)</td>
+                  <td><span class="compare-badge-partial">Limited web preview</span></td>
+                  <td><span class="compare-badge-partial">System Quick Look / external</span></td>
+                  <td>R2Client: images, video, PDF, audio</td>
+                  <td><span class="compare-badge-partial">macOS Quick Look</span></td>
+                  <td><span class="compare-badge-partial">Basic text / image viewers</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Batch metadata editor</th>
+                  <td class="is-unibucket"><span class="compare-badge-yes">Yes</span></td>
+                  <td><span class="compare-badge-no">Manual per object</span></td>
+                  <td><span class="compare-badge-partial">Object info editor</span></td>
+                  <td><span class="compare-badge-no">Not listed</span></td>
+                  <td><span class="compare-badge-partial">Inspector</span></td>
+                  <td><span class="compare-badge-yes">Yes</span> (Pro)</td>
+                </tr>
+              </tbody>
+
+              <tbody>
+                <tr class="compare-group-row">
+                  <th colspan="7" scope="colgroup"><span class="compare-group-label">Licensing &amp; Privacy</span></th>
+                </tr>
+                <tr>
+                  <th scope="row">Free trial</th>
+                  <td class="is-unibucket">30 days, full features</td>
+                  <td>Included with R2</td>
+                  <td>Free software</td>
+                  <td>3&ndash;7 days (varies)</td>
+                  <td>7 days</td>
+                  <td>Freeware (personal only)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Pricing model</th>
+                  <td class="is-unibucket"><strong>One-time</strong><br />$19.99 Personal (non-commercial, 2 devices)<br />$59.99 Team (commercial, 5)<br />$99.99 Enterprise (10)</td>
+                  <td>Included with Cloudflare account</td>
+                  <td>Free &amp; open source<br />(optional donation; min. $10 for key)</td>
+                  <td>One-time<br />R2Client $19.90 / $29.90<br />R2 Desk Pro $29</td>
+                  <td>$45 one-time direct<br />or $24.99/yr Mac App Store</td>
+                  <td>$0 personal (2 tasks/accounts)<br />$49.99 Pro one-time (business)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Credentials &amp; privacy</th>
+                  <td class="is-unibucket">Local-first; OS keychain / secure storage; direct transfers</td>
+                  <td>Cloudflare account session</td>
+                  <td>Stored locally (OS keychain)</td>
+                  <td>Local encryption / OS keychain</td>
+                  <td>macOS Keychain</td>
+                  <td>Stored locally on Windows</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p class="compare-note"><strong>Fairness note:</strong> UniBucket focuses strictly on multi-cloud object storage browsing, previewing, editing, and transfers. If you need to mount buckets as a local drive, manage FTP/SFTP servers, or configure Cloudflare-specific R2 lifecycle rules and custom domains directly in the client, one of the alternatives above (or the Cloudflare R2 dashboard) may suit that specific job better.</p>
+        <p class="compare-sources"><strong>Sources checked (Dec 2026):</strong> <a href="https://developers.cloudflare.com/r2/" target="_blank" rel="noopener">Cloudflare R2 docs</a> &middot; <a href="https://cyberduck.io/" target="_blank" rel="noopener">Cyberduck</a> &middot; <a href="https://r2client.com/" target="_blank" rel="noopener">R2Client</a> &middot; <a href="https://r2desk.greeff.dev/" target="_blank" rel="noopener">R2 Desk Pro</a> &middot; <a href="https://panic.com/transmit/" target="_blank" rel="noopener">Panic Transmit 5</a> &middot; <a href="https://s3browser.com/" target="_blank" rel="noopener">S3 Browser</a>.</p>
+      </section>
+
+      <section class="compare-section" aria-labelledby="pick-heading">
+        <h2 class="guide-section-title" id="pick-heading">When to Choose Each Tool</h2>
+        <p class="compare-section-intro">There is no single best storage client for every workflow. The right choice depends on which operating systems your team uses, how many cloud storage providers you connect to, and whether you edit files in place or only transfer them.</p>
+
+        <div class="pick-grid">
+          <article class="pick-card featured">
+            <span class="pick-tag">Best for multi-cloud editing</span>
+            <h3>UniBucket</h3>
+            <p>Pick UniBucket if you jump between Cloudflare R2, AWS S3, Google Cloud Storage, and MinIO/B2/Wasabi across Windows, macOS, and Linux, and want built-in previews, VS Code-style code/JSON/Markdown editing, and a one-time license.</p>
+            <a href="unibucket.html#download" class="pick-card-link">Download 30-day free trial &rarr;</a>
+          </article>
+
+          <article class="pick-card">
+            <span class="pick-tag">Best for R2 admin tasks</span>
+            <h3>Cloudflare R2 Dashboard</h3>
+            <p>Pick the official web console when you are configuring buckets, custom domains, public access, API tokens, or lifecycle rules &mdash; tasks that belong in Cloudflare&rsquo;s control plane rather than a desktop file browser.</p>
+            <a href="providers/cloudflare-r2-client.html" class="pick-card-link">See Cloudflare R2 setup guide &rarr;</a>
+          </article>
+
+          <article class="pick-card">
+            <span class="pick-tag">Best free multi-protocol tool</span>
+            <h3>Cyberduck</h3>
+            <p>Pick Cyberduck if you want free, open-source software on macOS or Windows and regularly connect to FTP, SFTP, WebDAV, or Google Drive alongside S3 and R2 buckets.</p>
+          </article>
+
+          <article class="pick-card">
+            <span class="pick-tag">Best for R2-only workflows</span>
+            <h3>R2Client / R2 Desk Pro</h3>
+            <p>Pick an R2-dedicated client if Cloudflare R2 is the only storage provider you use and you want R2-specific utilities such as bucket statistics, cache purging, or R2 delivery settings.</p>
+          </article>
+
+          <article class="pick-card">
+            <span class="pick-tag">Best macOS-only veteran</span>
+            <h3>Transmit 5</h3>
+            <p>Pick Transmit 5 if everyone on your team uses macOS, you already rely on Panic&rsquo;s polished native file transfer app, and you need SFTP/FTP alongside S3 and R2.</p>
+          </article>
+
+          <article class="pick-card">
+            <span class="pick-tag">Best Windows personal freeware</span>
+            <h3>S3 Browser</h3>
+            <p>Pick S3 Browser if you work strictly on Windows for personal, non-commercial S3 or R2 tasks and don&rsquo;t need more than 2 concurrent transfers or accounts.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="compare-section" aria-labelledby="faq-heading">
+        <h2 class="guide-section-title" id="faq-heading">Frequently Asked Questions</h2>
+        <div class="guide-faq">
+          <details class="faq-item">
+            <summary>What is the best desktop client for Cloudflare R2, AWS S3, and Google Cloud Storage?</summary>
+            <p>UniBucket is built specifically for teams and developers managing Cloudflare R2, AWS S3, Google Cloud Storage, and other S3-compatible buckets in one cross-platform app on Windows, macOS, and Linux. Cyberduck is a strong free option on macOS and Windows if you also need FTP, SFTP, or WebDAV.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which object storage desktop client works on Windows, macOS, and Linux?</summary>
+            <p>UniBucket runs on Windows 10/11 (x64), macOS (Apple Silicon and Intel), and Linux (x86_64 AppImage), with one license key valid across all three platforms. By contrast, Cyberduck is available on macOS and Windows, Transmit 5 is macOS only, and S3 Browser is Windows only.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I edit JSON or code files in Cloudflare R2 or S3 without downloading them?</summary>
+            <p>Yes. UniBucket includes an integrated code editor powered by VS Code technology with syntax highlighting and validation, plus built-in JSON formatting and a Markdown editor and previewer. General transfer tools like Cyberduck typically hand files off to an external editor on your computer.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does UniBucket pricing compare to Transmit 5, S3 Browser, and R2-only clients?</summary>
+            <p>UniBucket offers a 30-day free trial followed by a one-time purchase: $19.99 Personal (non-commercial, up to 2 devices), $59.99 Team (commercial, up to 5), or $99.99 Enterprise (up to 10) with no subscription. Transmit 5 is $45 one-time direct (or $24.99/year on the Mac App Store), S3 Browser Pro is $49.99 one-time for commercial use, and R2-only clients like R2Client and R2 Desk Pro are roughly $19.90&ndash;$29.90 one-time.</p>
+          </details>
+          <details class="faq-item">
+            <summary>When should I choose Cyberduck or Transmit instead of UniBucket?</summary>
+            <p>Choose Cyberduck if you want free open-source software on macOS or Windows and need traditional protocols like FTP, SFTP, or WebDAV. Choose Transmit 5 if you work exclusively on macOS and want a mature native Mac file transfer app. UniBucket focuses strictly on object storage with built-in previews, code editing, and Linux support.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Are my API keys uploaded to UniBucket or LinkFuture servers?</summary>
+            <p>No. UniBucket is local-first: cloud credentials are encrypted on your computer using your operating system&rsquo;s secure storage, and file transfers move directly between your machine and your cloud provider such as Cloudflare R2, AWS S3, or Google Cloud Storage.</p>
+          </details>
+        </div>
+      </section>
+
+      <nav class="guide-related" aria-label="Popular setup guides">
+        <span>Setup guides:</span>
+        <a href="providers/cloudflare-r2-client.html" translate="no">Cloudflare R2</a>
+        <a href="providers/aws-s3-client.html" translate="no">AWS S3</a>
+        <a href="providers/google-cloud-storage-client.html" translate="no">Google Cloud Storage</a>
+        <a href="providers/backblaze-b2-client.html" translate="no">Backblaze B2</a>
+        <a href="providers/minio-client.html" translate="no">MinIO</a>
+        <a href="providers.html">All 14+ providers &rarr;</a>
+      </nav>
+
+      <section class="guide-cta">
+        <div class="guide-cta-copy">
+          <h2>Try UniBucket free for 30 days</h2>
+          <p>No credit card required &middot; One-time license ($19.99 personal / $59.99 commercial) &middot; Windows, macOS &amp; Linux. Your keys stay encrypted locally.</p>
+        </div>
+        <div class="guide-cta-actions">
+          <a href="unibucket.html#download" class="btn btn-primary">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Download Free Trial
+          </a>
+          <a href="unibucket.html#pricing" class="btn btn-secondary">See Pricing</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">
+        <svg class="footer-brand-logo" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor" width="24" height="24">
+          <g data-name="Group"><path data-name="Compound Path" d="m85.1 42.2-9.4-20a12.2 12.2 0 1 0-21.1-9.8l-27.7 3.7a12.2 12.2 0 1 0-12.4 18.1l-.2 25.6a12.2 12.2 0 1 0 11 20.1l23.8 10.7A12.2 12.2 0 0 0 71.8 82l10.6-15.6h1.5a12.2 12.2 0 0 0 1.3-24.3Zm-56.6-20V22l26.6-3.6a12 12 0 0 0 .9 1.9L36.3 46.5l-10-17.4a12.1 12.1 0 0 0 2.2-6.9m-4.3 40.5a12.2 12.2 0 0 0-3.9-2.3l.2-26.8 1.2-.5 10.7 18.7Zm24.1 21L28 74.6a11.9 11.9 0 0 0-.3-6.5l7.9-10.6 13.5 23.4a12 12 0 0 0-.8 2.8m14-9.9-2.1-.2a12.1 12.1 0 0 0-7.1 2.3L39.6 52.2l20.7-27.6 2.3 1.1Zm14.3-9.7-8.3 12.4.2-50.4 2.1-.6L79 43.2a12.1 12.1 0 0 0-2.3 20.9Z"/></g>
+        </svg>
+        LINKFUTURE
+      </div>
+      <ul class="footer-links">
+        <li><a href="unibucket.html">UniBucket</a></li>
+        <li><a href="providers.html">Providers</a></li>
+        <li><a href="compare.html">Compare</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="https://github.com/LinkFuture/linkfuture.github.io/releases" target="_blank" rel="noopener">Releases</a></li>
+        <li><a href="https://github.com/LinkFuture/linkfuture.github.io/issues" target="_blank" rel="noopener">Issues</a></li>
+      </ul>
+      <p class="footer-copy">&copy; <span class="copyright-year">2026</span> LinkFuture LLC</p>
+    </div>
+  </footer>
+
+  <script src="script.js?v=4"></script>
+</body>
+
+</html>

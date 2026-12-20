@@ -13,15 +13,59 @@ document.addEventListener('DOMContentLoaded', () => {
   const navToggle = document.getElementById('navToggle');
   const navLinks = document.getElementById('navLinks');
 
-  navToggle.addEventListener('click', () => {
-    navLinks.classList.toggle('open');
-  });
+  const setNavOpen = (open) => {
+    navLinks.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+  };
 
-  // Close mobile nav on link click
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
+  if (navToggle && navLinks) {
+    navToggle.setAttribute('aria-expanded', 'false');
+    if (!navToggle.hasAttribute('aria-controls') && navLinks.id) {
+      navToggle.setAttribute('aria-controls', navLinks.id);
+    }
+
+    navToggle.addEventListener('click', () => {
+      setNavOpen(!navLinks.classList.contains('open'));
     });
+
+    // Close mobile nav on link click
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => setNavOpen(false));
+    });
+
+    // Close mobile nav on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+        setNavOpen(false);
+        navToggle.focus();
+      }
+    });
+
+    // Close mobile nav when clicking outside
+    document.addEventListener('click', (e) => {
+      if (
+        navLinks.classList.contains('open') &&
+        !navLinks.contains(e.target) &&
+        !navToggle.contains(e.target)
+      ) {
+        setNavOpen(false);
+      }
+    });
+  }
+
+  // ---------- Comparison table horizontal scroll cue ----------
+  document.querySelectorAll('.compare-table-outer').forEach(outer => {
+    const wrap = outer.querySelector('.compare-table-wrap');
+    if (!wrap) return;
+    const updateScrollState = () => {
+      const scrollable = wrap.scrollWidth > wrap.clientWidth + 2;
+      const atEnd = wrap.scrollLeft + wrap.clientWidth >= wrap.scrollWidth - 2;
+      outer.classList.toggle('is-scrollable', scrollable);
+      outer.classList.toggle('is-scrolled-end', atEnd);
+    };
+    wrap.addEventListener('scroll', updateScrollState, { passive: true });
+    window.addEventListener('resize', updateScrollState, { passive: true });
+    updateScrollState();
   });
 
   // ---------- Screenshot carousel ----------

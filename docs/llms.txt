@@ -14,6 +14,7 @@
 - [Home](https://www.linkfuture.net/): LinkFuture LLC overview and products.
 - [UniBucket](https://www.linkfuture.net/unibucket.html): Features, supported cloud storage providers, screenshots, FAQ, and downloads.
 - [Supported Providers](https://www.linkfuture.net/providers.html): Overview and setup guides for all 14+ supported cloud storage providers.
+- [Compare Clients](https://www.linkfuture.net/compare.html): Side-by-side comparison of UniBucket vs Cloudflare R2 Dashboard, Cyberduck, R2-only clients, Transmit 5, and S3 Browser.
 - [About Us](https://www.linkfuture.net/about.html): Background on LinkFuture LLC.
 - [Privacy Policy](https://www.linkfuture.net/privacy.html): Privacy practices for UniBucket and LinkFuture LLC.
 - [GitHub](https://github.com/LinkFuture): Official LinkFuture GitHub organization and releases.
