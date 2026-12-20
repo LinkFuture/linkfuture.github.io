@@ -204,8 +204,15 @@
       margin-bottom: 20px;
     }
 
+    .product-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
     .product-link {
-      margin-top: 2px;
+      margin-top: 0;
     }
 
     .product-link svg {
@@ -219,6 +226,23 @@
         text-align: center;
         padding: 32px 24px;
         gap: 24px;
+      }
+
+      .product-actions {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .product-actions {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+      }
+
+      .product-actions .btn {
+        width: 100%;
+        justify-content: center;
       }
     }
   </style>
@@ -300,13 +324,16 @@
           <div class="product-info">
             <h3>UniBucket</h3>
             <p>A modern desktop app for Windows, macOS, and Linux that lets you manage AWS S3, Cloudflare R2, Google Cloud Storage, and S3-compatible services from one interface. Browse, preview, edit, and transfer files — all from a single window.</p>
-            <a href="unibucket.html" class="btn btn-primary product-link">
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-              View UniBucket
-            </a>
+            <div class="product-actions">
+              <a href="unibucket.html" class="btn btn-primary product-link">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+                View UniBucket
+              </a>
+              <a href="compare.html" class="btn btn-secondary product-link">Compare Clients</a>
+            </div>
           </div>
         </div>
       </div>

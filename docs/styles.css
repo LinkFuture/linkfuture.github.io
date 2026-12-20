@@ -1758,6 +1758,22 @@ a.provider-hub-card:focus-visible,
   color: var(--teal);
 }
 
+.guide-compare-note {
+  margin-top: 14px;
+  font-size: 0.88rem;
+  color: var(--navy-400);
+}
+
+.guide-compare-note a {
+  color: var(--teal);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.guide-compare-note a:hover {
+  text-decoration: underline;
+}
+
 .guide-cta {
   margin-top: 44px;
   padding: 24px 28px;
