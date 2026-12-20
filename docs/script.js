@@ -194,6 +194,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ---------- Guide table copy buttons for endpoints ----------
   initGuideCodeCopy();
+
+  // ---------- Privacy-friendly website analytics (PostHog, cookieless) ----------
+  initPostHog();
+  initAnalyticsEvents();
 });
 
 /**
@@ -354,4 +358,70 @@ function initDownloadButtons() {
       // Gracefully fall back to the release page link already in href
       console.warn('Could not auto-resolve direct download links from latest release:', err);
     });
+}
+
+/**
+ * Load PostHog in cookieless memory-only mode on production hosts.
+ * Skips localhost/127.0.0.1 so local previews do not pollute production data.
+ */
+function initPostHog() {
+  const host = window.location.hostname;
+  if (!host || host === 'localhost' || host === '127.0.0.1' || window.location.protocol === 'file:') {
+    return;
+  }
+
+  /* eslint-disable */
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_session_recording opt_out_session_recording has_opted_in_session_recording has_opted_out_session_recording clear_opt_in_out_capturing debug getPageViewId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  /* eslint-enable */
+
+  window.posthog.init('phc_sPGqYbiANoGJAaKGx8rhyEiKJmAgG6aAVDBUYiyTrqbF', {
+    api_host: 'https://us.i.posthog.com',
+    persistence: 'memory',
+    person_profiles: 'identified_only',
+    capture_pageview: true,
+    capture_pageleave: true,
+    disable_session_recording: true
+  });
+}
+
+/**
+ * Track key website conversion events (downloads, checkout clicks, download CTAs).
+ */
+function initAnalyticsEvents() {
+  const capture = (eventName, props) => {
+    if (window.posthog && typeof window.posthog.capture === 'function') {
+      window.posthog.capture(eventName, props);
+    }
+  };
+
+  const page = window.location.pathname;
+
+  const downloadMap = [
+    { id: 'download-win', platform: 'windows', format: 'exe-x64' },
+    { id: 'download-mac-arm64', platform: 'macos', format: 'dmg-arm64' },
+    { id: 'download-mac-x64', platform: 'macos', format: 'dmg-x64' },
+    { id: 'download-linux', platform: 'linux', format: 'appimage-x86_64' },
+    { id: 'download-linux-deb', platform: 'linux', format: 'deb' },
+    { id: 'download-linux-rpm', platform: 'linux', format: 'rpm' }
+  ];
+
+  downloadMap.forEach(({ id, platform, format }) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('click', () => {
+      capture('download_clicked', { platform, format, page, href: el.href });
+    });
+  });
+
+  document.querySelectorAll('a[href*="buy.polar.sh"]').forEach(el => {
+    el.addEventListener('click', () => {
+      capture('buy_clicked', { page, text: el.textContent.trim() });
+    });
+  });
+
+  document.querySelectorAll('a[href$="#download"]').forEach(el => {
+    el.addEventListener('click', () => {
+      capture('download_cta_clicked', { page, text: el.textContent.trim() });
+    });
+  });
 }
